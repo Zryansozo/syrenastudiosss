@@ -99,10 +99,10 @@ test('archive remains intact and sample covers exist locally', () => {
 
 test('component style hooks resolve and homepage mounts the calendar', () => {
   const css = readFileSync(new URL('../src/components/CalendarBlog/CalendarBlog.module.css', import.meta.url), 'utf8');
-  for (const name of ['CalendarBlog', 'MonthCalendar', 'ArticlePanel']) {
+  for (const name of ['CalendarBlog', 'MonthCalendar', 'ArticlePanel', 'DateStage']) {
     const jsx = readFileSync(new URL(`../src/components/CalendarBlog/${name}.jsx`, import.meta.url), 'utf8');
     for (const [, name] of jsx.matchAll(/styles\.(\w+)/g)) assert(css.includes('.' + name), `Missing style ${name}`);
   }
   const home = readFileSync(new URL('../src/pages/Home/Home.jsx', import.meta.url), 'utf8');
-  assert(home.indexOf('<CalendarBlog/>') < home.indexOf('<StudioCTA/>'));
+  assert(home.indexOf('<CalendarBlog/>') < home.indexOf('<StudioCTA'));
 });

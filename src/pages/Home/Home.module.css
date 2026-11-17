@@ -1,6 +1,5 @@
 .page { background:var(--surface-brand); }
 .flow { background:var(--surface-brand); }
-
 .hero { position:relative; isolation:isolate; min-height:820px; height:min(100svh,1000px); background:var(--surface-brand); overflow:hidden; }
 .heroInner { position:relative; z-index:3; max-width:1280px; width:88%; margin:auto; padding-top:170px; padding-bottom:100px; display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:8%; min-height:100%; pointer-events:none; }
 .heroCopy,.postcard { pointer-events:auto; }
@@ -13,16 +12,11 @@
 .diveLink { display:flex; gap:12px; align-items:center; width:fit-content; margin-top:28px; font:500 .57rem var(--font-mono); }
 .heroFade { display:none; }
 .hero > button { top:auto; bottom:22px; right:5%; z-index:4; }
-.play { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:9%; }
-.play h2 { margin:22px 0; }
-.play p { margin-bottom:20px; }
-.pearlNote { display:flex; align-items:center; gap:15px; margin-top:35px; font:500 .57rem/1.6 var(--font-mono); }
-.pearlNote svg { width:50px; height:50px; }
 .heroCopy :global(.studio-action) { background:var(--butter); color:var(--navy); }
 .heroCopy :global(.studio-action:hover) { background:var(--navy); color:var(--white); }
 .postcardNote,.diveLink { font-size:.7rem; }
-@media(max-width:1000px) { .heroInner { gap:4%; width:90%; } .heroCopy h1 { font-size:clamp(3.5rem,7.6vw,6rem); } .play { gap:5%; } }
-@media(max-width:760px) { .hero { height:auto; min-height:0; } .heroInner { padding-top:140px; grid-template-columns:1fr; gap:50px; padding-bottom:90px; } .heroCopy h1 { font-size:clamp(3.3rem,12vw,6.2rem); } .heroCopy > p { max-width:460px; } .postcard { justify-self:center; } .play { grid-template-columns:1fr; gap:40px; } }
+@media(max-width:1000px) { .heroInner { gap:4%; width:90%; } .heroCopy h1 { font-size:clamp(3.5rem,7.6vw,6rem); } }
+@media(max-width:760px) { .hero { height:auto; min-height:0; } .heroInner { padding-top:140px; grid-template-columns:1fr; gap:50px; padding-bottom:90px; } .heroCopy h1 { font-size:clamp(3.3rem,12vw,6.2rem); } .heroCopy > p { max-width:460px; } .postcard { justify-self:center; } }
 @media(max-width:480px) { .heroInner { width:calc(100% - 44px); } .heroCopy :global(.studio-eyebrow) { font-size:.65rem; } .postcard { transform:rotate(3deg); } }
 /* Syrena sunset hero */
 .hero { height: auto; min-height: max(880px, 100svh); max-height: none; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; padding: clamp(290px, 31vh, 345px) 24px 80px; background: var(--surface-brand); isolation: isolate; }
@@ -83,6 +77,45 @@
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .heroComposition .postcard { width: 100%; justify-self: stretch; transform: none; }
+
+/* Coastal correspondence: the card leads, the landscape supplies atmosphere. */
+.hero { min-height:100svh; padding:155px var(--studio-gutter) 75px; }
+.heroScene { inset:0; height:100%; }
+.heroScene picture { display:block; width:100%; height:100%; }
+.heroScene img { object-position:center; }
+.heroScene::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,#09203930,transparent 30%,#09203930 70%,var(--surface-brand)); }
+.heroBottomFade { height:22%; }
+.heroSideLabels { position:relative; inset:auto; width:100%; margin:0 auto 35px; color:var(--ocean-navy); text-shadow:none; font:700 .62rem/1.5 var(--font-mono); border-bottom:1px solid #09203940; padding-bottom:13px; }
+.heroComposition { display:block; width:min(680px,75%); padding:0; }
+.heroNote { left:auto; right:calc(100% + 38px); top:32%; width:140px; color:var(--paper); text-shadow:0 1px 8px #09203940; font:italic 400 22px/1.2 Georgia,serif; transform:rotate(-7deg); }
+.heroNote svg { width:90px; margin:15px 0 0 30px; }
+.heroIntro { margin:38px auto 0; color:var(--paper); text-shadow:none; }
+.heroIntro p { font-size:.94rem; max-width:520px; color:var(--paper); margin:0 auto 22px; }
+.heroCta { background:var(--butter); color:var(--ocean-navy); border-color:var(--butter); border-radius:0; box-shadow:4px 4px 0 #09203960; padding:14px 24px; }
+.heroCta:hover { background:var(--paper); }
+@media(max-width:1100px) {
+  .heroComposition { width:min(640px,78%); }
+  .heroNote { right:calc(100% + 15px); width:105px; font-size:17px; }
+  .heroNote svg { width:65px; margin-left:15px; }
+}
+@media(max-width:850px) {
+  .hero { min-height:0; padding-top:135px; }
+  .heroComposition { width:min(620px,94%); padding-top:0; }
+  .heroNote { position:relative; top:auto; left:auto; right:auto; width:auto; text-align:center; margin:0 0 22px; font-size:18px; transform:rotate(-2deg); color:var(--ocean-navy); text-shadow:none; }
+  .heroNote br { display:none; }
+  .heroNote svg { display:none; }
+  .heroSideLabels { top:auto; font-size:.53rem; margin-bottom:22px; }
+}
+@media(max-width:520px) {
+  .hero { padding:117px 22px 65px; }
+  .heroComposition { width:100%; }
+  .heroSideLabels { left:auto; right:auto; font-size:.46rem; gap:15px; }
+  .heroSideLabels span:last-child { max-width:140px; }
+  .heroNote { font-size:16px; margin-bottom:22px; }
+  .heroIntro { margin-top:32px; }
+  .heroIntro p { font-size:.88rem; padding:0; }
+  .heroCta { min-height:48px; font-size:.8rem; }
+}
 
 .intro {
   --torn-edge: polygon(0 4%, 9% 2%, 14% 4%, 26% 1%, 36% 3%, 46% 0, 62% 2%, 77% 0, 88% 2%, 99% 0, 100% 91%, 95% 94%, 89% 93%, 81% 98%, 73% 96%, 66% 100%, 53% 97%, 45% 100%, 35% 96%, 25% 99%, 15% 96%, 7% 99%, 1% 95%);

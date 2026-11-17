@@ -1,8 +1,9 @@
 
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Plus, RotateCw, Check } from 'lucide-react';
 import './StudioKit.css';
+import './StudioInvitation.css';
 
 export const capabilities = [
   { id: 'identity', title: 'Brand identity', short: 'Find your own current.', text: 'A clear point of view, a distinctive visual language, and the tools to keep it all together.', tags: ['Positioning', 'Visual identity', 'Brand guidelines'], color: 'lilac', shape: 'shell' },
@@ -28,8 +29,73 @@ export function Eyebrow({ children }) { return <span className="studio-eyebrow">
 export function TideLine({ className = '' }) {
   return <svg className={'studio-tide ' + className} viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 110C160-100 270 210 460 85S740 40 820 100S1070 170 1230 15" stroke="currentColor" strokeWidth="1.3"/><path d="M-20 122C160-88 270 222 460 97S740 52 820 112S1070 182 1230 27" stroke="currentColor" strokeWidth=".6"/></svg>;
 }
-export function StudioCTA({ title = 'Your next chapter.', accent = 'A new current.', text = 'A fresh brand, a thoughtful website, or an idea still finding its shape. Let’s explore what it could become.', showDivider = true }) {
+export function StudioCTA({ title = 'Your next chapter.', accent = 'A new current.', text = 'A fresh brand, a thoughtful website, or an idea still finding its shape. Let’s explore what it could become.', showDivider = true, variant = 'default' }) {
+  if (variant === 'invitation') return <StudioInvitation title={title} accent={accent} text={text} showDivider={showDivider}/>;
   return <section className={'studio-cta studio-wrap' + (showDivider ? ' studio-cta-divided' : '')}>{showDivider && <TideLine/>}<div className="studio-cta-shell"><img src="/images/sea-triggers/scallop.webp" alt="" width="1262" height="1188" loading="lazy"/></div><Eyebrow>GOOD IDEAS START WITH A HELLO</Eyebrow><h2>{title}<br/><em>{accent}</em></h2><p>{text}</p><div className="studio-actions"><Action>Let’s talk</Action><Action to="/about" secondary>Meet the studio</Action></div><SeaMark className="studio-cta-star"/></section>;
+}
+function StudioInvitation({ title, accent, text, showDivider }) {
+  const sectionRef = useRef(null);
+  const sceneRef = useRef(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const scene = sceneRef.current;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reset = () => {
+      scene.style.setProperty('--tilt-x', '0deg');
+      scene.style.setProperty('--tilt-y', '0deg');
+    };
+    const move = (event) => {
+      if (reduced.matches || !pointer.matches || event.pointerType === 'touch' || event.target.closest('a')) return reset();
+      const rect = scene.getBoundingClientRect();
+      const clamp = (value) => Math.max(-3, Math.min(3, value));
+      scene.style.setProperty('--tilt-x', `${clamp((.5 - (event.clientY - rect.top) / rect.height) * 6)}deg`);
+      scene.style.setProperty('--tilt-y', `${clamp(((event.clientX - rect.left) / rect.width - .5) * 6)}deg`);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      section.dataset.entered = 'true';
+      observer.disconnect();
+    }, { threshold: .15 });
+    observer.observe(section);
+    scene.addEventListener('pointermove', move);
+    scene.addEventListener('pointerleave', reset);
+    scene.addEventListener('focusin', reset);
+    reduced.addEventListener('change', reset);
+    pointer.addEventListener('change', reset);
+    return () => {
+      observer.disconnect();
+      scene.removeEventListener('pointermove', move);
+      scene.removeEventListener('pointerleave', reset);
+      scene.removeEventListener('focusin', reset);
+      reduced.removeEventListener('change', reset);
+      pointer.removeEventListener('change', reset);
+      reset();
+    };
+  }, []);
+
+  return <section id="studio-hello" ref={sectionRef} className={`studio-cta studio-wrap studio-cta-invitation${showDivider ? ' studio-cta-divided' : ''}`} aria-labelledby={titleId}>
+    <div className="invitation-layout">
+      <div className="invitation-heading">
+        <Eyebrow>GOOD IDEAS START WITH A HELLO</Eyebrow>
+        <h2 id={titleId}><span className="invitation-title">{title}</span>{' '}<em className="invitation-accent">{accent}</em></h2>
+      </div>
+      <div className="invitation-contact">
+        <div className="invitation-scene" ref={sceneRef} aria-hidden="true">
+          <div className="invitation-plinth"/>
+          <div className="invitation-shadow"/>
+          <div className="invitation-object-entry"><img className="invitation-shellphone" src="/images/cta/shellphone-coastal.webp" alt="" width="1280" height="1280" loading="lazy" decoding="async"/></div>
+          <svg className="invitation-arc" viewBox="0 0 500 130"><defs><path id={`${titleId}-arc`} d="M42 31 Q250 145 458 31"/></defs><text><textPath href={`#${titleId}-arc`} startOffset="50%" textAnchor="middle">GOOD IDEAS START WITH A HELLO</textPath></text></svg>
+        </div>
+        <div className="invitation-message">
+          <p>{text}</p>
+          <div className="invitation-actions"><Action>Let’s talk</Action><Action to="/about" secondary>Meet the studio</Action></div>
+        </div>
+      </div>
+    </div>
+  </section>;
 }
 export function CapabilityCards({ compact = false }) {
   return (

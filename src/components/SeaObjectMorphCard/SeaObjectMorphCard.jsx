@@ -222,6 +222,7 @@ export default function SeaObjectMorphCard({
   objectSize = 0.54,
   objectLift = 0,
   objectRotation = 0,
+  pauseWhenHidden = false,
 }) {
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
@@ -237,6 +238,24 @@ export default function SeaObjectMorphCard({
 
     let cancelled = false;
     let interactionToken = 0;
+    let inView = true;
+
+    const syncPlaybackVisibility = () => {
+      if (!pauseWhenHidden) return;
+      if (!inView || document.hidden) {
+        player.video.pause();
+      } else if (root.dataset.state === 'playing' && player.video.paused && !player.video.ended) {
+        player.video.play().catch(() => {});
+      }
+    };
+    const visibilityObserver = pauseWhenHidden && 'IntersectionObserver' in window
+      ? new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlaybackVisibility();
+      }, { threshold: 0.05 })
+      : null;
+    visibilityObserver?.observe(root);
+    if (pauseWhenHidden) document.addEventListener('visibilitychange', syncPlaybackVisibility);
 
     const enter = () => {
       trigger.dataset.hovered = 'true';
@@ -263,6 +282,7 @@ export default function SeaObjectMorphCard({
         () => {
           if (cancelled || token !== interactionToken) return;
           root.dataset.state = 'playing';
+          syncPlaybackVisibility();
         },
         () => {
           if (cancelled || token !== interactionToken) return;
@@ -325,10 +345,12 @@ export default function SeaObjectMorphCard({
       trigger.removeEventListener('blur', leave);
       trigger.removeEventListener('click', toggle);
       trigger.removeEventListener('keydown', onKeyDown);
+      visibilityObserver?.disconnect();
+      if (pauseWhenHidden) document.removeEventListener('visibilitychange', syncPlaybackVisibility);
       player.destroy();
       playerRef.current = null;
     };
-  }, [videoSrc]);
+  }, [videoSrc, pauseWhenHidden]);
 
   const style = {
     '--object-size': `${Math.max(0.28, Math.min(0.7, objectSize)) * 100}%`,

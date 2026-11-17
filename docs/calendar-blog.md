@@ -28,13 +28,23 @@ Scheduled entries supplied to this public component are visible previews, includ
 ## Behaviour
 
 - Initial view uses today's month and selects today. One story opens immediately; multiple stories show a chooser; an empty date shows a helpful message. “Find a story” jumps to the most recent published date (or the first available preview).
-- Solid dots indicate published stories, hollow dots indicate scheduled previews, and a small count identifies multiple stories. Today is underlined; selected dates have navy fill.
+- Solid diamonds indicate published stories, hollow diamonds indicate scheduled previews, and a small count identifies multiple stories. Today is underlined; selected dates have butter-yellow fill and a navy outline.
 - Month navigation retains the selected date and any open article. The panel explicitly displays its own date. Closing a story restores calendar focus to that date, revealing its month if necessary.
 - The desktop reader scrolls inside its panel. On mobile it flows below the calendar, and selecting a story takes focus to its heading. `data-lenis-prevent` preserves native reader scrolling with the existing smooth-scroll provider.
 - The calendar has one roving tab stop. Arrows move by day/week, Home/End to week edges, Page Up/Down by month, Shift+Page Up/Down by year; Enter/Space selects. Navigation buttons, agenda entries and article controls remain separate tab stops.
 - Motion respects `prefers-reduced-motion`. Empty states and selection changes are announced to assistive technology.
 
 ## Dates and checks
+
+## Editorial design and motion
+
+The journal uses the shared navy, cream, cobalt and butter palette, condensed poster typography and angled paper labels. The selected date is live HTML above the calendar; browsing another month leaves that selected-date label and the article intact. Latest story is available above the panels. The calendar and reader stack below 800px.
+
+`DateStage.jsx` progressively loads `journalStage.js` only when its banner becomes visible and reduced motion is off. The Three.js scene contains shallow paper fragments and a checkerboard, reacts to pointer movement, and gives date/month changes a short paper flick. It renders only while settling, pauses offscreen or in hidden tabs, caps device pixel ratio at 1.5, and disposes its geometries, materials, renderer and listeners on cleanup. Reduced motion removes the canvas; WebGL failure or context loss leaves the HTML date and collage intact. The calendar buttons and article content never depend on WebGL.
+
+The decorative pen artwork reuses `public/images/service-posters/blogging-v2.webp`, already created for the service carousel. No new generated assets or external services are needed. Console, carousel and footer behavior are outside this change.
+
+## Date validation
 
 Pure date-only arithmetic uses UTC with explicit parsing to avoid DST shifts. The Today marker uses India Standard Time (`Asia/Kolkata`), refreshed every minute and when the tab visibility changes. The optional `timeZone` prop changes that reference zone.
 

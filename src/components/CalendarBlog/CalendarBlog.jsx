@@ -5,6 +5,7 @@ import { journalPosts } from '../../data/journalPosts';
 import { addMonths, formatDate, indexPosts, monthStart, sameMonth, todayKey, JOURNAL_TIME_ZONE } from './calendar';
 import MonthCalendar from './MonthCalendar';
 import ArticlePanel from './ArticlePanel';
+import DateStage from './DateStage';
 import styles from './CalendarBlog.module.css';
 
 /** Date-only `YYYY-MM-DD` posts. Scheduled entries supplied here are public previews. */
@@ -78,9 +79,11 @@ export default function CalendarBlog({ posts = journalPosts, timeZone = JOURNAL_
 
   return <section id="studio-journal" className={`studio-wrap ${styles.section}`} aria-labelledby={`${id}-title`}>
     <header className={styles.heading}>
-      <div><Eyebrow>THE STUDIO JOURNAL / NOTES FROM THE SHORE</Eyebrow><h2 id={`${id}-title`}>Good stories.<br /><em>In their own time.</em></h2></div>
+      <div><Eyebrow>THE STUDIO JOURNAL / NOTES FROM THE SHORE</Eyebrow><h2 id={`${id}-title`}><span className={styles.headingScript}>Good stories.</span><span className={styles.headingPoster}>In their<br /><em>own time.</em></span></h2></div>
       <div className={styles.headingAside}><p>Thoughts on brands, digital craft, and the things that spark a new idea. Explore the journal, one date at a time.</p>{sampleContent && <span className={styles.sampleLabel}>SAMPLE EDITION · EDITORIAL DEMO</span>}</div>
     </header>
+    <DateStage date={selectedDate} month={month} />
+    <div className={styles.journalTools}><span>TURN A PAGE. FOLLOW A THOUGHT.</span><button type="button" onClick={findStory} disabled={!byDate.size}>Latest story <ArrowUpRight size={17} aria-hidden="true" /></button></div>
     <div className={styles.layout}>
       <div className={styles.sidebar}>
         <MonthCalendar id={id} month={month} selectedDate={selectedDate} focusedDate={focusedDate} today={today} byDate={byDate} onMonthChange={changeMonth} onFocusDate={focusDate} onSelectDate={selectDate} calendarRef={calendarRef} />

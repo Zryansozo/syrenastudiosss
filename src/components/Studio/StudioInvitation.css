@@ -1,0 +1,63 @@
+﻿.studio-cta.studio-cta-invitation { position:relative; padding-block:100px 110px; text-align:left; overflow:clip; background:var(--surface-brand); }
+.studio-cta-invitation::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,var(--surface-brand),transparent 15%,transparent 78%,var(--surface-brand)),url('/images/cta/syrena-pattern.svg') center / cover no-repeat; }
+.studio-cta-invitation .invitation-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(32px,5vw,84px); max-width:1280px; margin-inline:auto; }
+.studio-cta-invitation .invitation-heading { min-width:0; padding-bottom:70px; }
+.studio-cta-invitation .studio-eyebrow { color:var(--ice); font-size:.65rem; }
+.studio-cta-invitation h2 { margin:30px 0 0; }
+.studio-cta-invitation .invitation-title { display:block; max-width:8ch; color:var(--paper); font:800 clamp(5.4rem,9.7vw,9.5rem)/.86 var(--font-thunder); letter-spacing:.005em; text-transform:uppercase; text-wrap:balance; }
+.studio-cta-invitation h2 .invitation-accent { display:table; margin-top:24px; max-width:100%; padding:.16em .28em .22em; background:var(--butter); color:var(--ocean-navy); font:italic 400 clamp(2rem,3.7vw,3.8rem)/1.08 Georgia,serif; letter-spacing:-.055em; transform:rotate(-3deg); clip-path:polygon(0 4%,16% 0,37% 3%,68% 0,100% 3%,99% 95%,81% 100%,53% 97%,25% 100%,0 95%); }
+.studio-cta-invitation .invitation-contact { min-width:0; }
+.studio-cta-invitation .invitation-scene { position:relative; isolation:isolate; width:100%; max-width:580px; aspect-ratio:1 / 1.04; margin-inline:auto; perspective:1100px; }
+.studio-cta-invitation .invitation-plinth { position:absolute; inset:auto 3% 3%; height:31%; border-radius:50%; background:radial-gradient(#091e3912 .6px,transparent .8px) 0 0 / 5px 5px,var(--paper); border:2px solid var(--ocean-navy); box-shadow:0 8px 0 var(--butter),0 11px 0 var(--ocean-navy),0 24px 25px #00000024; transform:rotate(-5deg); }
+.studio-cta-invitation .invitation-plinth::after { content:''; position:absolute; inset:8px 10px; border:1px solid #091e392a; border-radius:50%; pointer-events:none; }
+.studio-cta-invitation .invitation-shadow { position:absolute; inset:auto 22% 12%; height:13%; background:#091e3950; border-radius:50%; filter:blur(12px); transform:rotateY(var(--tilt-y,0deg)); transition:transform .45s ease; }
+.studio-cta-invitation .invitation-object-entry { position:absolute; inset:-3% 1% 7%; pointer-events:none; }
+.studio-cta-invitation .invitation-shellphone { display:block; width:100%; height:100%; object-fit:contain; transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotate(-9deg); filter:drop-shadow(4px 13px 5px #091e3925); transition:transform .45s cubic-bezier(.2,.75,.25,1); }
+.studio-cta-invitation .invitation-arc { position:absolute; inset:auto 0 -1%; width:100%; height:auto; overflow:visible; pointer-events:none; transform:rotate(-5deg); }
+.studio-cta-invitation .invitation-arc text { fill:var(--ocean-navy); font:700 10px var(--font-mono); letter-spacing:2px; }
+.studio-cta-invitation .invitation-message { position:relative; max-width:420px; margin:32px auto 0; text-align:center; }
+.studio-cta-invitation .invitation-message p { color:var(--paper); margin:0; font-size:1rem; line-height:1.75; text-wrap:pretty; }
+.studio-cta-invitation .invitation-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 24px; margin-top:24px; }
+.studio-cta-invitation .invitation-actions .studio-action { background:var(--butter); color:var(--ocean-navy); border:1.5px solid var(--ocean-navy); min-height:50px; box-shadow:3px 3px 0 var(--cobalt); }
+.studio-cta-invitation .invitation-actions .studio-action:hover { background:var(--ice); transform:translateY(-2px); box-shadow:3px 5px 0 var(--cobalt); }
+.studio-cta-invitation .invitation-actions .studio-action-secondary { padding:8px 0; border:0; min-height:44px; color:var(--paper); background:transparent; border-radius:0; box-shadow:none; font-size:.82rem; text-decoration:underline; text-underline-offset:5px; }
+.studio-cta-invitation .invitation-actions .studio-action-secondary:hover { box-shadow:none; color:var(--butter); }
+.studio-cta-invitation .studio-action svg { transition:transform .2s; }
+.studio-cta-invitation .studio-action:hover svg { transform:translate(2px,-2px); }
+.studio-cta-invitation a:focus-visible { outline:3px solid var(--ice); outline-offset:6px; }
+@media(prefers-reduced-motion:no-preference) {
+ .studio-cta-invitation[data-entered=true] .invitation-heading { animation:shellphone-arrive .7s both; }
+ .studio-cta-invitation[data-entered=true] .invitation-object-entry { animation:shellphone-settle 1s .12s both; }
+ .studio-cta-invitation[data-entered=true] .invitation-message { animation:shellphone-arrive .65s .25s both; }
+}
+@keyframes shellphone-arrive { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes shellphone-settle { from { opacity:0; transform:translateY(30px) rotate(6deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
+@media(max-width:1000px) and (min-width:761px) {
+ .studio-cta-invitation .invitation-layout { gap:28px; }
+ .studio-cta-invitation .invitation-title { font-size:clamp(4.8rem,10vw,6.8rem); }
+ .studio-cta-invitation .invitation-message p { font-size:.9rem; }
+ .studio-cta-invitation .invitation-actions { gap:12px; }
+}
+@media(max-width:760px) {
+ .studio-cta.studio-cta-invitation { padding-block:70px 80px; }
+ .studio-cta-invitation::before { background-image:linear-gradient(180deg,var(--surface-brand),transparent 12%,transparent 84%,var(--surface-brand)),url('/images/cta/syrena-pattern-mobile.svg'); }
+ .studio-cta-invitation .invitation-layout { grid-template-columns:minmax(0,1fr); gap:42px; }
+ .studio-cta-invitation .invitation-heading { padding-bottom:0; }
+ .studio-cta-invitation .invitation-title { font-size:clamp(4.8rem,16vw,7.8rem); max-width:10ch; }
+ .studio-cta-invitation h2 .invitation-accent { font-size:clamp(2rem,6.7vw,3.4rem); transform:rotate(-2deg); margin-top:18px; }
+ .studio-cta-invitation .invitation-scene { max-width:460px; }
+ .studio-cta-invitation .invitation-message { margin-top:26px; }
+}
+@media(max-width:480px) {
+ .studio-cta.studio-cta-invitation { padding-inline:22px; }
+ .studio-cta-invitation .studio-eyebrow { font-size:.54rem; letter-spacing:.07em; }
+ .studio-cta-invitation .invitation-message p { font-size:.9rem; }
+ .studio-cta-invitation .invitation-actions { flex-direction:column; gap:12px; }
+ .studio-cta-invitation .invitation-actions .studio-action:first-child { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .studio-cta-invitation *, .studio-cta-invitation *::before { animation:none !important; transition:none !important; }
+ .studio-cta-invitation .invitation-shellphone { transform:rotate(-9deg); }
+ .studio-cta-invitation .invitation-shadow { transform:none; }
+ .studio-cta-invitation .studio-action:hover, .studio-cta-invitation .studio-action:hover svg { transform:none; }
+}
