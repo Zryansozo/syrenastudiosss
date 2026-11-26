@@ -1,19 +1,21 @@
 import { useEffect, useRef } from 'react';
+import { useStudioMotion } from '../../context/studioMotion';
 import { formatDate } from './calendar';
 import styles from './CalendarBlog.module.css';
 
 export default function DateStage({ date, month }) {
+  const { enabled } = useStudioMotion();
   const hostRef = useRef(null);
   const stageRef = useRef(null);
 
   useEffect(() => {
     const host = hostRef.current;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
     let cancelled = false;
     let loading = false;
     let visible = false;
     const sync = async () => {
-      if (motion.matches) {
+      if (!enabled) {
         stageRef.current?.dispose();
         stageRef.current = null;
         return;
@@ -25,7 +27,7 @@ export default function DateStage({ date, month }) {
       loading = true;
       try {
         const { createJournalStage } = await import('./journalStage');
-        if (!cancelled && !motion.matches) {
+        if (!cancelled && enabled) {
           stageRef.current = createJournalStage(host);
           stageRef.current.setVisible(visible && !document.hidden);
         }
@@ -34,17 +36,17 @@ export default function DateStage({ date, month }) {
     };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     observer.observe(host);
-    motion.addEventListener('change', sync);
+
     document.addEventListener('visibilitychange', sync);
     return () => {
       cancelled = true;
       observer.disconnect();
-      motion.removeEventListener('change', sync);
+
       document.removeEventListener('visibilitychange', sync);
       stageRef.current?.dispose();
       stageRef.current = null;
     };
-  }, []);
+  }, [enabled]);
 
   useEffect(() => { stageRef.current?.turnPage(); }, [date, month]);
 

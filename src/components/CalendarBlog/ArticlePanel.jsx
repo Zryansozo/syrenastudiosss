@@ -8,7 +8,7 @@ function PostMeta({ post }) {
 
 export default function ArticlePanel({ id, selectedDate, posts, activePost, onOpen, onClose, onReturn, onLatest, hasPosts, headingRef, readerRef }) {
   const dateLabel = formatDate(selectedDate);
-  return <div className={styles.panel} id={`${id}-panel`} role="region" aria-labelledby={`${id}-panel-heading`}>
+  return <div data-reveal="art" className={styles.panel} id={`${id}-panel`} role="region" aria-labelledby={`${id}-panel-heading`}>
     <div className={styles.panelBar}>
       <span>{activePost ? (activePost.status === 'scheduled' ? 'SCHEDULED PREVIEW' : 'FROM THE JOURNAL') : 'THE READING ROOM'}</span>
       {activePost ? <button type="button" onClick={onClose} aria-label="Close article and return to selected date"><X size={19} aria-hidden="true" /></button> : <BookOpen size={18} aria-hidden="true" />}

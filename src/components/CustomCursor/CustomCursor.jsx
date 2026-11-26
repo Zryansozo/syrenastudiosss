@@ -1,8 +1,10 @@
+import { useStudioMotion } from '../../context/studioMotion';
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import styles from './CustomCursor.module.css';
 
 export default function CustomCursor() {
+  const { enabled, introComplete } = useStudioMotion();
   const clusterRef = useRef(null);
   const canvasRef = useRef(null);
   const [cursorState, setCursorState] = useState({
@@ -14,7 +16,7 @@ export default function CustomCursor() {
 
   useEffect(() => {
     // Skip on touch devices or fine pointer absent
-    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+    if (!enabled || !introComplete || window.matchMedia('(pointer: coarse)').matches) return;
 
     const cluster = clusterRef.current;
     const canvas = canvasRef.current;
@@ -267,6 +269,7 @@ export default function CustomCursor() {
 
     return () => {
       cancelAnimationFrame(animId);
+      xCluster.tween.kill();yCluster.tween.kill();
       window.removeEventListener('resize', resizeCanvas);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
@@ -275,9 +278,9 @@ export default function CustomCursor() {
       document.removeEventListener('mouseenter', onMouseEnter);
       document.removeEventListener('mouseover', onMouseOver);
     };
-  }, []);
+  }, [enabled, introComplete]);
 
-  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+  if (!enabled || !introComplete || (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches)) {
     return null;
   }
 

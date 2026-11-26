@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import { useStudioMotion } from './studioMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -14,6 +15,7 @@ export const useSmoothScroll = () => useContext(SmoothScrollContext);
 export const useLenis = useSmoothScroll;
 
 export function SmoothScrollProvider({ children }) {
+  const { enabled } = useStudioMotion();
   const [lenisInstance, setLenisInstance] = useState(null);
   const lenisRef = useRef(null);
 
@@ -24,7 +26,7 @@ export function SmoothScrollProvider({ children }) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
-      smoothWheel: true,
+      smoothWheel: enabled,
       wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
       infinite: false,
@@ -53,7 +55,7 @@ export function SmoothScrollProvider({ children }) {
           const el = document.querySelector(href);
           if (el) {
             e.preventDefault();
-            lenis.scrollTo(el, { offset: -80, duration: 1.2 });
+            lenis.scrollTo(el, { offset: -80, duration: enabled ? 1.2 : 0, immediate: !enabled });
           }
         }
       }
@@ -67,13 +69,13 @@ export function SmoothScrollProvider({ children }) {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [enabled]);
 
-  const scrollTo = (target, options = {}) => {
+  const scrollTo = useCallback((target, options = {}) => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, options);
     }
-  };
+  }, []);
 
   return (
     <SmoothScrollContext.Provider value={{ lenis: lenisInstance, scrollTo }}>

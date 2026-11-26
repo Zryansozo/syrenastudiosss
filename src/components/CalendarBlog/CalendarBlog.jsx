@@ -79,13 +79,13 @@ export default function CalendarBlog({ posts = journalPosts, timeZone = JOURNAL_
 
   return <section id="studio-journal" className={`studio-wrap ${styles.section}`} aria-labelledby={`${id}-title`}>
     <header className={styles.heading}>
-      <div><Eyebrow>THE STUDIO JOURNAL / NOTES FROM THE SHORE</Eyebrow><h2 id={`${id}-title`}><span className={styles.headingScript}>Good stories.</span><span className={styles.headingPoster}>In their<br /><em>own time.</em></span></h2></div>
+      <div><Eyebrow>THE STUDIO JOURNAL / NOTES FROM THE SHORE</Eyebrow><h2 id={`${id}-title`}><span data-reveal="strip" className={styles.headingScript}>Good stories.</span><span data-reveal="strip" className={styles.headingPoster}>In their<br /><em>own time.</em></span></h2></div>
       <div className={styles.headingAside}><p>Thoughts on brands, digital craft, and the things that spark a new idea. Explore the journal, one date at a time.</p>{sampleContent && <span className={styles.sampleLabel}>SAMPLE EDITION · EDITORIAL DEMO</span>}</div>
     </header>
     <DateStage date={selectedDate} month={month} />
-    <div className={styles.journalTools}><span>TURN A PAGE. FOLLOW A THOUGHT.</span><button type="button" onClick={findStory} disabled={!byDate.size}>Latest story <ArrowUpRight size={17} aria-hidden="true" /></button></div>
+    <div data-reveal="action" className={styles.journalTools}><span>TURN A PAGE. FOLLOW A THOUGHT.</span><button type="button" onClick={findStory} disabled={!byDate.size}>Latest story <ArrowUpRight size={17} aria-hidden="true" /></button></div>
     <div className={styles.layout}>
-      <div className={styles.sidebar}>
+      <div data-reveal="art" className={styles.sidebar}>
         <MonthCalendar id={id} month={month} selectedDate={selectedDate} focusedDate={focusedDate} today={today} byDate={byDate} onMonthChange={changeMonth} onFocusDate={focusDate} onSelectDate={selectDate} calendarRef={calendarRef} />
         <div className={styles.agenda}><div className={styles.agendaHeading}><span>THIS MONTH</span><span>{monthCount} {monthCount === 1 ? 'STORY' : 'STORIES'}</span></div>
           {monthPosts.length ? <ul>{monthPosts.map(([date, entries]) => <li key={date}><button type="button" onClick={() => selectDate(date)} aria-label={`${formatDate(date)}, ${entries.length} ${entries.length === 1 ? 'story' : 'stories'}`}><span className={styles.agendaDate}>{date.slice(-2)}</span><span className={styles.agendaCopy}><strong>{entries[0].title}</strong><small>{entries.length > 1 ? `${entries.length} stories to explore` : entries[0].status === 'scheduled' ? 'Scheduled preview' : entries[0].category}</small></span><ArrowUpRight size={16} aria-hidden="true" /></button></li>)}</ul> : <p>No stories on the calendar this month.<button type="button" className={styles.textButton} onClick={findStory} disabled={!byDate.size}>Find a story <ArrowUpRight size={14} aria-hidden="true" /></button></p>}

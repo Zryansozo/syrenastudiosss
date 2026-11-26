@@ -5,6 +5,9 @@ import { SmoothScrollProvider } from './context/SmoothScrollContext';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import CustomCursor from './components/CustomCursor/CustomCursor';
+import { StudioMotionProvider } from './context/StudioMotionContext';
+import { useStudioMotion } from './context/studioMotion';
+import SiteOpening from './components/SiteOpening/SiteOpening';
 
 const Home = lazy(() => import('./pages/Home/Home'));
 const About = lazy(() => import('./pages/About/About'));
@@ -39,17 +42,15 @@ function AnimatedRoutes() {
   );
 }
 
+function SiteFrame() {
+  const { introComplete, enabled, toggleMotion } = useStudioMotion();
+  return <><SiteOpening/><div inert={!introComplete}><div className="ambient-grain"/><CustomCursor/><ScrollToTop/><Navbar/><AnimatedRoutes/><Footer/>
+    <button type="button" className="site-motion-control" aria-pressed={enabled} onClick={toggleMotion}>{enabled ? 'Pause site motion' : 'Enable full motion'}</button>
+  </div></>;
+}
+
 export default function App() {
   return (
-    <SmoothScrollProvider>
-      <Router>
-        <div className="ambient-grain" />
-        <CustomCursor />
-        <ScrollToTop />
-        <Navbar />
-        <AnimatedRoutes />
-        <Footer />
-      </Router>
-    </SmoothScrollProvider>
+    <StudioMotionProvider><SmoothScrollProvider><Router><SiteFrame/></Router></SmoothScrollProvider></StudioMotionProvider>
   );
 }

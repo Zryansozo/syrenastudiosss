@@ -1,3 +1,4 @@
+import { useStudioMotion } from '../../context/studioMotion';
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -31,9 +32,10 @@ export function TideLine({ className = '' }) {
 }
 export function StudioCTA({ title = 'Your next chapter.', accent = 'A new current.', text = 'A fresh brand, a thoughtful website, or an idea still finding its shape. Let’s explore what it could become.', showDivider = true, variant = 'default' }) {
   if (variant === 'invitation') return <StudioInvitation title={title} accent={accent} text={text} showDivider={showDivider}/>;
-  return <section className={'studio-cta studio-wrap' + (showDivider ? ' studio-cta-divided' : '')}>{showDivider && <TideLine/>}<div className="studio-cta-shell"><img src="/images/sea-triggers/scallop.webp" alt="" width="1262" height="1188" loading="lazy"/></div><Eyebrow>GOOD IDEAS START WITH A HELLO</Eyebrow><h2>{title}<br/><em>{accent}</em></h2><p>{text}</p><div className="studio-actions"><Action>Let’s talk</Action><Action to="/about" secondary>Meet the studio</Action></div><SeaMark className="studio-cta-star"/></section>;
+  return <section className={'studio-cta studio-wrap' + (showDivider ? ' studio-cta-divided' : '')}>{showDivider && <TideLine/>}<div data-reveal="art" className="studio-cta-shell"><img src="/images/sea-triggers/scallop.webp" alt="" width="1262" height="1188" loading="lazy"/></div><Eyebrow>GOOD IDEAS START WITH A HELLO</Eyebrow><h2>{title}<br/><em>{accent}</em></h2><p>{text}</p><div className="studio-actions"><Action>Let’s talk</Action><Action to="/about" secondary>Meet the studio</Action></div><SeaMark className="studio-cta-star"/></section>;
 }
 function StudioInvitation({ title, accent, text, showDivider }) {
+  const { enabled } = useStudioMotion();
   const sectionRef = useRef(null);
   const sceneRef = useRef(null);
   const titleId = useId();
@@ -41,14 +43,14 @@ function StudioInvitation({ title, accent, text, showDivider }) {
   useEffect(() => {
     const section = sectionRef.current;
     const scene = sceneRef.current;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reset = () => {
       scene.style.setProperty('--tilt-x', '0deg');
       scene.style.setProperty('--tilt-y', '0deg');
     };
     const move = (event) => {
-      if (reduced.matches || !pointer.matches || event.pointerType === 'touch' || event.target.closest('a')) return reset();
+      if (!enabled || !pointer.matches || event.pointerType === 'touch' || event.target.closest('a')) return reset();
       const rect = scene.getBoundingClientRect();
       const clamp = (value) => Math.max(-3, Math.min(3, value));
       scene.style.setProperty('--tilt-x', `${clamp((.5 - (event.clientY - rect.top) / rect.height) * 6)}deg`);
@@ -63,27 +65,27 @@ function StudioInvitation({ title, accent, text, showDivider }) {
     scene.addEventListener('pointermove', move);
     scene.addEventListener('pointerleave', reset);
     scene.addEventListener('focusin', reset);
-    reduced.addEventListener('change', reset);
+
     pointer.addEventListener('change', reset);
     return () => {
       observer.disconnect();
       scene.removeEventListener('pointermove', move);
       scene.removeEventListener('pointerleave', reset);
       scene.removeEventListener('focusin', reset);
-      reduced.removeEventListener('change', reset);
+
       pointer.removeEventListener('change', reset);
       reset();
     };
-  }, []);
+  }, [enabled]);
 
   return <section id="studio-hello" ref={sectionRef} className={`studio-cta studio-wrap studio-cta-invitation${showDivider ? ' studio-cta-divided' : ''}`} aria-labelledby={titleId}>
     <div className="invitation-layout">
       <div className="invitation-heading">
         <Eyebrow>GOOD IDEAS START WITH A HELLO</Eyebrow>
-        <h2 id={titleId}><span className="invitation-title">{title}</span>{' '}<em className="invitation-accent">{accent}</em></h2>
+        <h2 id={titleId}><span data-reveal="heading" className="invitation-title">{title}</span>{' '}<em data-reveal="strip" className="invitation-accent">{accent}</em></h2>
       </div>
       <div className="invitation-contact">
-        <div className="invitation-scene" ref={sceneRef} aria-hidden="true">
+        <div data-reveal="art" className="invitation-scene" ref={sceneRef} aria-hidden="true">
           <div className="invitation-plinth"/>
           <div className="invitation-shadow"/>
           <div className="invitation-object-entry"><img className="invitation-shellphone" src="/images/cta/shellphone-coastal.webp" alt="" width="1280" height="1280" loading="lazy" decoding="async"/></div>
@@ -105,7 +107,7 @@ export function CapabilityCards({ compact = false }) {
         const finalWord = titleWords.pop();
         return (
           <Link to={'/services#' + item.id} className="studio-capability" key={item.id} data-service={item.id}>
-            <div className="studio-capability-poster">
+            <div data-reveal="art" className="studio-capability-poster">
               <div className="studio-capability-edition" aria-hidden="true">
                 <span>Syrena / Studio series</span>
                 <span>0{index + 1}</span>
@@ -118,7 +120,7 @@ export function CapabilityCards({ compact = false }) {
               </div>
             </div>
             <div className="studio-capability-copy">
-              <strong>{item.short}</strong>
+              <strong data-reveal="heading">{item.short}</strong>
               <p>{item.text}</p>
             </div>
           </Link>
@@ -140,5 +142,5 @@ export function ProjectCompass() {
   const [choice,setChoice]=useState('launch');
   const options={launch:{label:'I’m starting something new',title:'Start with a strong identity.',copy:'Explore positioning, visual identity, and a simple website that introduces your idea clearly.',tags:['Brand identity','Web & digital']},refresh:{label:'My brand needs a fresh direction',title:'Find a fresh current.',copy:'Look at what feels right, what feels dated, and where the brand could go. Then connect the identity and digital experience.',tags:['Brand review','Creative direction']},connect:{label:'I want to reach more people',title:'Build your next ripple.',copy:'Look at your content, search presence, and campaign ideas to decide where a focused first step makes sense.',tags:['Content & social','Search & campaigns']}};
   const current=options[choice];
-  return <div className="studio-compass"><div><Eyebrow>YOUR PROJECT COMPASS</Eyebrow><h2>Which way<br/><em>are you heading?</em></h2><p>You don’t need a perfect brief. Pick the closest starting point.</p><div className="studio-choice-list">{Object.entries(options).map(([key,item])=><button key={key} type="button" aria-pressed={choice===key} onClick={()=>setChoice(key)}>{item.label}{choice===key?<Check size={18}/>:<Plus size={18}/>}</button>)}</div></div><div className="studio-compass-result" aria-live="polite"><SeaMark kind="orbit"/><span className="studio-eyebrow">A POSSIBLE STARTING POINT</span><h3>{current.title}</h3><p>{current.copy}</p><div className="studio-tags">{current.tags.map(t=><span key={t}>{t}</span>)}</div><Action to={'/contact?interest='+encodeURIComponent(current.tags[0])}>Shape a brief</Action></div></div>;
+  return <div className="studio-compass"><div><Eyebrow>YOUR PROJECT COMPASS</Eyebrow><h2>Which way<br/><em>are you heading?</em></h2><p>You don’t need a perfect brief. Pick the closest starting point.</p><div className="studio-choice-list">{Object.entries(options).map(([key,item])=><button key={key} type="button" aria-pressed={choice===key} onClick={()=>setChoice(key)}>{item.label}{choice===key?<Check size={18}/>:<Plus size={18}/>}</button>)}</div></div><div data-motion-owned className="studio-compass-result" aria-live="polite"><SeaMark kind="orbit"/><span className="studio-eyebrow">A POSSIBLE STARTING POINT</span><h3>{current.title}</h3><p>{current.copy}</p><div className="studio-tags">{current.tags.map(t=><span key={t}>{t}</span>)}</div><Action to={'/contact?interest='+encodeURIComponent(current.tags[0])}>Shape a brief</Action></div></div>;
 }

@@ -44,16 +44,16 @@ function Workbench() {
   const current = disciplines[selected];
   return (
     <section className={styles.workbench} aria-labelledby="workbench-title">
-      <div className={styles.sectionTop}><span className={styles.eyebrow}>02 / THE WAY WE THINK</span><span className={styles.marginNote}>A few different minds. One shared direction.</span></div>
-      <div className={styles.sectionHeading}><h2 id="workbench-title">Where the dots<br />get connected.</h2><p>Strategy, identity, and digital craft belong in the same conversation. Take a look inside our creative toolkit.</p></div>
+      <div className={styles.sectionTop}><span data-reveal="label" className={styles.eyebrow}>02 / THE WAY WE THINK</span><span className={styles.marginNote}>A few different minds. One shared direction.</span></div>
+      <div className={styles.sectionHeading}><h2 id="workbench-title"><span className="studio-reveal-line" data-reveal="heading">Where the dots</span><span className="studio-reveal-line" data-reveal="heading">get connected.</span></h2><p>Strategy, identity, and digital craft belong in the same conversation. Take a look inside our creative toolkit.</p></div>
       <div className={styles.workbenchGrid}>
         <div className={styles.disciplineList}>
-          {disciplines.map((item, index) => <button key={item.id} type="button" aria-pressed={selected === index} aria-controls="studio-preview" className={selected === index ? styles.disciplineActive : styles.disciplineButton} onClick={() => setSelected(index)}>
+          {disciplines.map((item, index) => <button data-reveal="card" key={item.id} type="button" aria-pressed={selected === index} aria-controls="studio-preview" className={selected === index ? styles.disciplineActive : styles.disciplineButton} onClick={() => setSelected(index)}>
             <span className={styles.disciplineIndex}>0{index + 1}</span><span><small>{item.kind}</small><strong>{item.label}</strong></span><ArrowUpRight size={24} aria-hidden="true" />
           </button>)}
           <p className={styles.toolkitNote}><MousePointer2 size={16} aria-hidden="true" /> Pick a discipline. See what goes into it.</p>
         </div>
-        <div id="studio-preview" className={styles.preview} data-mode={current.id}>
+        <div data-reveal="art" id="studio-preview" className={styles.preview} data-mode={current.id}>
           <div className={styles.previewBar}><span><i /><i /><i /></span><span>SYRENA / CREATIVE WORKBENCH</span><span>0{selected + 1}</span></div>
           <div className={styles.previewArt} aria-hidden="true">
             {selected === 0 ? <div className={styles.signalMap}><div className={styles.orbitLine} /><span className={styles.mapNorth}>YOUR PEOPLE</span><span className={styles.mapWest}>YOUR PURPOSE</span><span className={styles.mapEast}>YOUR DIFFERENCE</span><div className={styles.mapCore}><StudioMark /><strong>The<br />good idea.</strong></div></div>
@@ -61,7 +61,7 @@ function Workbench() {
             : <div className={styles.digitalPreview}><div className={styles.miniNav}><strong>SYRENA®</strong><span>MENU +</span></div><div className={styles.miniBody}><strong>Good ideas.<br /><em>Real impact.</em></strong><div className={styles.miniButton}>LET'S GO <ArrowUpRight size={14} /></div></div><StudioMark shape="orbit" /><div className={styles.cursor}><MousePointer2 size={20} /><span>you, exploring</span></div></div>}
             <span className={styles.conceptLabel}>ILLUSTRATIVE STUDIO CONCEPT</span>
           </div>
-          <div className={styles.previewCopy} aria-live="polite" aria-atomic="true"><span className={styles.eyebrow}>{current.note}</span><h3>{current.title}</h3><p>{current.copy}</p><ul>{current.outputs.map(item => <li key={item}><Check size={14} aria-hidden="true" />{item}</li>)}</ul></div>
+          <div className={styles.previewCopy} aria-live="polite" aria-atomic="true"><span data-reveal="label" className={styles.eyebrow}>{current.note}</span><h3>{current.title}</h3><p>{current.copy}</p><ul>{current.outputs.map(item => <li key={item}><Check size={14} aria-hidden="true" />{item}</li>)}</ul></div>
         </div>
       </div>
     </section>
@@ -73,18 +73,18 @@ export default function About() {
     <PageTransition>
       <div className={styles.about}>
         <section className={styles.hero} aria-labelledby="about-title">
-          <div className={styles.heroTop}><span className={styles.eyebrow}>INDEPENDENT MINDS. SHARED CURIOSITY.</span><span className={styles.edition}>THE STUDIO / 001</span></div>
+          <div className={styles.heroTop}><span data-reveal="label" className={styles.eyebrow}>INDEPENDENT MINDS. SHARED CURIOSITY.</span><span className={styles.edition}>THE STUDIO / 001</span></div>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <span className={styles.kicker}><span /> A NEW CREATIVE CURRENT</span>
               <h1 id="about-title">Serious craft.<br /><span className={styles.italic}>Playful souls.</span></h1>
               <p>We’re building a creative digital studio for brands with something to say. Strategy, design, and that little spark that makes people look twice—this is the world we want to create.</p>
-              <Link to="/contact" className={styles.pillLink}>Meet your creative partners <ArrowUpRight size={20} aria-hidden="true" /></Link>
+              <Link data-reveal="action" to="/contact" className={styles.pillLink}>Meet your creative partners <ArrowUpRight size={20} aria-hidden="true" /></Link>
               <a href="#studio-story" className={styles.scrollLink}>SCROLL INTO OUR WORLD <ArrowRight size={15} aria-hidden="true" /></a>
             </div>
             <div className={styles.heroArt}>
-              <div className={styles.artFrame}><span className={styles.artIndex}>OBJECTS OF CURIOSITY — NO. 01</span><img src="/images/syrena-studio-sculpture.png" width="1024" height="1024" alt="A sculptural pearl and chrome seashell with a coral ring on a lilac pedestal" fetchPriority="high" /><span className={styles.artCaption}>A different kind of digital.</span></div>
-              <div className={styles.sticker}><StudioMark /><span>GOOD<br />WEIRD.</span></div>
+              <div data-reveal="art" className={styles.artFrame}><span className={styles.artIndex}>OBJECTS OF CURIOSITY — NO. 01</span><img src="/images/syrena-studio-sculpture.png" width="1024" height="1024" alt="A sculptural pearl and chrome seashell with a coral ring on a lilac pedestal" fetchPriority="high" /><span className={styles.artCaption}>A different kind of digital.</span></div>
+              <div data-reveal="art" className={styles.sticker}><StudioMark /><span>GOOD<br />WEIRD.</span></div>
               <div className={styles.artFoot}><span>PART LOGIC.<br />PART MAGIC.</span><MoveUpRight size={36} strokeWidth={1.2} aria-hidden="true" /></div>
             </div>
           </div>
@@ -92,24 +92,24 @@ export default function About() {
         </section>
 
         <section id="studio-story" className={styles.story} aria-labelledby="story-title">
-          <div className={styles.storyAside}><span className={styles.eyebrow}>01 / OUR POINT OF VIEW</span><div className={styles.noteCard}><span>A NOTE FROM THE STUDIO</span><StudioMark shape="smile" /><p>Thoughtfully made.<br />Never on autopilot.</p><span>WITH LOVE, SYRENA ↗</span></div></div>
-          <div className={styles.storyCopy}><h2 id="story-title">Good instincts.<br /><em>Better questions.</em></h2><p className={styles.lede}>Every studio starts somewhere. Ours starts with curiosity, a love of the ocean, and a belief that thoughtful work can have plenty of personality.</p><p>Syrena is taking shape around strategy, design, and development. Our aim is to connect what a brand stands for with how it looks, sounds, and works in the world.</p><p>We’re at the beginning—not looking back at a long list of projects, but looking forward to the ideas and people we could build something with.</p><div className={styles.storyTags}><span>Considered thinking</span><span>Distinctive design</span><span>Careful execution</span></div></div>
+          <div className={styles.storyAside}><span data-reveal="label" className={styles.eyebrow}>01 / OUR POINT OF VIEW</span><div data-reveal="art" className={styles.noteCard}><span>A NOTE FROM THE STUDIO</span><StudioMark shape="smile" /><p>Thoughtfully made.<br />Never on autopilot.</p><span>WITH LOVE, SYRENA ↗</span></div></div>
+          <div className={styles.storyCopy}><h2 id="story-title"><span className="studio-reveal-line" data-reveal="heading">Good instincts.</span><span className="studio-reveal-line" data-reveal="heading"><em>Better questions.</em></span></h2><p className={styles.lede}>Every studio starts somewhere. Ours starts with curiosity, a love of the ocean, and a belief that thoughtful work can have plenty of personality.</p><p>Syrena is taking shape around strategy, design, and development. Our aim is to connect what a brand stands for with how it looks, sounds, and works in the world.</p><p>We’re at the beginning—not looking back at a long list of projects, but looking forward to the ideas and people we could build something with.</p><div className={styles.storyTags}><span>Considered thinking</span><span>Distinctive design</span><span>Careful execution</span></div></div>
         </section>
 
         <Workbench />
 
         <section className={styles.principles} aria-labelledby="principles-title">
-          <div className={styles.sectionTop}><span className={styles.eyebrow}>03 / WHAT WE BRING</span><span className={styles.marginNote}>A point of view, with room for yours.</span></div>
-          <h2 id="principles-title">A little character<br />goes a long way.</h2>
-          <div className={styles.principleGrid}>{principles.map(item => <article key={item.title} className={styles.principleCard} data-color={item.color}><span className={styles.eyebrow}>{item.label}</span><StudioMark shape={item.shape} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+          <div className={styles.sectionTop}><span data-reveal="label" className={styles.eyebrow}>03 / WHAT WE BRING</span><span className={styles.marginNote}>A point of view, with room for yours.</span></div>
+          <h2 id="principles-title"><span className="studio-reveal-line" data-reveal="heading">A little character</span><span className="studio-reveal-line" data-reveal="heading">goes a long way.</span></h2>
+          <div className={styles.principleGrid}>{principles.map(item => <article data-reveal-group key={item.title} className={styles.principleCard} data-color={item.color}><span data-reveal="label" className={styles.eyebrow}>{item.label}</span><StudioMark shape={item.shape} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
         </section>
 
         <section className={styles.process} aria-labelledby="process-title">
-          <div className={styles.processIntro}><span className={styles.eyebrow}>04 / FROM HELLO TO LAUNCH</span><h2 id="process-title">Good chemistry.<br /><em>Great work.</em></h2><p>A clear process leaves more room for good ideas. Here’s how we get there, together.</p><StudioMark shape="orbit" /></div>
+          <div className={styles.processIntro}><span data-reveal="label" className={styles.eyebrow}>04 / FROM HELLO TO LAUNCH</span><h2 id="process-title"><span className="studio-reveal-line" data-reveal="heading">Good chemistry.</span><span className="studio-reveal-line" data-reveal="heading"><em>Great work.</em></span></h2><p>A clear process leaves more room for good ideas. Here’s how we get there, together.</p><StudioMark shape="orbit" /></div>
           <div className={styles.processSteps}>{process.map((step, index) => <details className={styles.processStep} key={step.title} open={index === 0 ? true : undefined}><summary><span>0{index + 1}</span><h3>{step.title}</h3><Plus size={22} aria-hidden="true" /></summary><div className={styles.stepBody}><p>{step.text}</p><span><ArrowRight size={14} aria-hidden="true" />{step.result}</span></div></details>)}</div>
         </section>
 
-        <section className={styles.contact} aria-labelledby="contact-title"><span className={styles.eyebrow}>GOT SOMETHING IN MIND?</span><h2 id="contact-title">Let’s make<br /><em>some waves.</em><StudioMark /></h2><p>A new brand, a better website, or the idea you can’t stop thinking about. We’d love to hear it.</p><div className={styles.contactActions}><Link className={styles.pillLink} to="/contact">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Link><Link className={styles.textLink} to="/work">Explore our work <ArrowUpRight size={18} aria-hidden="true" /></Link></div><span className={styles.closingNote}>GOOD PEOPLE. INTERESTING PROBLEMS. LET’S GO.</span></section>
+        <section className={styles.contact} aria-labelledby="contact-title"><span data-reveal="label" className={styles.eyebrow}>GOT SOMETHING IN MIND?</span><h2 id="contact-title"><span className="studio-reveal-line" data-reveal="heading">Let’s make</span><span className="studio-reveal-line" data-reveal="heading"><em>some waves.</em><StudioMark /></span></h2><p>A new brand, a better website, or the idea you can’t stop thinking about. We’d love to hear it.</p><div className={styles.contactActions}><Link data-reveal="action" className={styles.pillLink} to="/contact">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Link><Link data-reveal="action" className={styles.textLink} to="/work">Explore our work <ArrowUpRight size={18} aria-hidden="true" /></Link></div><span className={styles.closingNote}>GOOD PEOPLE. INTERESTING PROBLEMS. LET’S GO.</span></section>
       </div>
     </PageTransition>
   );

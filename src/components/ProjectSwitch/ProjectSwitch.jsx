@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useStudioMotion } from '../../context/studioMotion';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Grid2X2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { projects } from '../../data/projects';
@@ -19,10 +19,9 @@ export default function ProjectSwitch() {
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState('loading');
   const [overview, setOverview] = useState(false);
-  const [paused, setPaused] = useState(() => readPreference('syrena-player-motion', '') === 'off');
-  const [motionOverride, setMotionOverride] = useState(() => readPreference('syrena-player-motion', '') === 'on');
-  const prefersReduced = useReducedMotion();
-  const animationPaused = paused || (prefersReduced && !motionOverride);
+  const { enabled, setMotionEnabled, toggleMotion: toggleSiteMotion } = useStudioMotion();
+  const motionOverride = enabled;
+  const animationPaused = !enabled;
   const [sleeping, setSleeping] = useState(false);
   const [hoveredControl, setHoveredControl] = useState('');
   const [startup, setStartup] = useState(() => readPreference('syrena-player-intro-v2', '') === 'seen' ? 'done' : 'title');
@@ -49,8 +48,7 @@ export default function ProjectSwitch() {
     if (startupRef.current === 'playing') return;
     // Pressing Start explicitly resumes the animated sequence, including after
     // a previous pause or a system reduced-motion default.
-    setPaused(false);
-    setMotionOverride(true);
+    setMotionEnabled(true);
     engineRef.current?.setPaused(false);
     engineRef.current?.setMotionOverride(true);
     try { sessionStorage.setItem('syrena-player-motion', 'on'); } catch { /* Storage is optional. */ }
@@ -64,7 +62,7 @@ export default function ProjectSwitch() {
     // The renderer completes its story on the animation clock, so pausing or
     // scrolling away cannot cut the entrance short. The fallback needs a timer.
     if (!engineRef.current) introTimer.current = window.setTimeout(finishIntro, STARTUP_DURATION * 1000);
-  }, [finishIntro]);
+  }, [finishIntro, setMotionEnabled]);
 
   const replayIntro = () => {
     clearTimeout(introTimer.current);
@@ -85,17 +83,8 @@ export default function ProjectSwitch() {
     try { sessionStorage.setItem('syrena-player-sound', next ? 'on' : 'off'); } catch { /* Storage is optional. */ }
   };
 
-  const toggleMotion = () => {
-    const next = animationPaused;
-    if (prefersReduced && !motionOverride) {
-      setMotionOverride(true);
-      setPaused(false);
-    } else {
-      if (!paused) soundRef.current?.stop();
-      setPaused((value) => !value);
-    }
-    try { sessionStorage.setItem('syrena-player-motion', next ? 'on' : 'off'); } catch { /* Storage is optional. */ }
-  };
+  const toggleMotion = () => { if (enabled) soundRef.current?.stop(); toggleSiteMotion(); };
+  useEffect(() => { if (animationPaused) soundRef.current?.stop(); }, [animationPaused]);
 
   const select = useCallback((index) => {
     if (startupRef.current !== 'done') finishIntro();
@@ -176,7 +165,7 @@ export default function ProjectSwitch() {
   }, [act]);
 
   useEffect(() => { engineRef.current?.setOverview(overview); }, [overview, status]);
-  useEffect(() => { engineRef.current?.setPaused(paused); }, [paused, status]);
+  useEffect(() => { engineRef.current?.setPaused(animationPaused); }, [animationPaused, status]);
   useEffect(() => { engineRef.current?.setMotionOverride(motionOverride); }, [motionOverride, status]);
   useEffect(() => { engineRef.current?.setSleeping(sleeping); }, [sleeping, status]);
 
@@ -213,11 +202,11 @@ export default function ProjectSwitch() {
     <section id="project-player" className={`studio-wrap studio-section ${styles.section}`} ref={sectionRef} aria-labelledby="project-player-title" data-startup={startup}>
       <div className={styles.eyebrow}><span>The Syrena playroom</span><span>Studio notes / 02</span></div>
       <div className={styles.intro}>
-        <h2 id="project-player-title"><span className={styles.scriptTitle}>Good work.</span>{' '}<span className={styles.posterTitle}>Now <em>playing.</em></span></h2>
+        <h2 id="project-player-title"><span data-reveal="strip" className={styles.scriptTitle}>Good work.</span>{' '}<span data-reveal="strip" className={styles.posterTitle}>Now <em>playing.</em></span></h2>
         <div className={styles.introCopy}><p>Six studio concepts. One little world.<br />Pick up the controls and take an idea for a spin.</p><span className={styles.keyboardHint}>Press <kbd>{welcoming ? '↵' : 'D'}</kbd> {welcoming ? 'to start exploring' : 'for the next idea'} <ArrowRight size={15} aria-hidden="true" /></span></div>
       </div>
 
-      <div className={styles.player}>
+      <div data-reveal="art" className={styles.player}>
         <span className={styles.sideNote} aria-hidden="true">Pick a little adventure<svg viewBox="0 0 110 65" fill="none"><path d="M5 8c-2 39 55 51 91 22M80 23l19 4-5 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
         <span className={styles.edition} aria-hidden="true"><Play size={17} /><span>Studio playroom</span><strong>01</strong><span>Made to explore</span></span>
         <div ref={stageRef} className={styles.stage} role="group" tabIndex={0} aria-label={welcoming ? 'Syrena Studios retro welcome. Enter or tap the screen to start. D skips to the projects. Sound can be muted below.' : 'Interactive 3D project console. D or right arrow for next, A or left arrow for previous, Enter to open, H for project menu.'} aria-describedby="player-instructions">
@@ -236,7 +225,7 @@ export default function ProjectSwitch() {
       </div> : <>
       <div className={styles.dashboard}>
         <div className={styles.nowPlaying} aria-live="polite" aria-atomic="true"><span className={styles.trackNumber}>{String(active + 1).padStart(2, '0')}<small>/ 06</small></span><div><span className={styles.smallLabel}>NOW PLAYING / {project.category}</span><h3>{project.title}</h3></div></div>
-        <div className={styles.controls} role="group" aria-label="Project player controls">
+        <div data-reveal="action" className={styles.controls} role="group" aria-label="Project player controls">
           <button type="button" onClick={() => runControl('previous')} aria-label="Previous project (A or left arrow)"><ArrowLeft size={20} /></button>
           <button type="button" onClick={() => runControl('home')} aria-label="Toggle project map (H)" aria-pressed={overview}><Grid2X2 size={18} /></button>
           <button type="button" onClick={() => runControl('next')} aria-label="Next project (D or right arrow)"><ArrowRight size={20} /></button>
@@ -245,11 +234,11 @@ export default function ProjectSwitch() {
       </div>
 
       {overview && <div className={styles.menuToolbar}><span>CHOOSE YOUR NEXT ADVENTURE</span><button type="button" onClick={replayIntro}><RotateCcw size={13} aria-hidden="true" /> Replay startup</button></div>}
-      <div className={`${styles.projectMenu} ${overview ? styles.menuOpen : ''}`} role="group" aria-label="Choose a studio project">
+      <div data-reveal="action" className={`${styles.projectMenu} ${overview ? styles.menuOpen : ''}`} role="group" aria-label="Choose a studio project">
         {projects.map((item, index) => <button type="button" key={item.id} aria-pressed={index === active} onClick={() => select(index)}><span className={styles.projectIndex}>{String(index + 1).padStart(2, '0')} / CONCEPT</span><span className={styles.projectName}>{item.title}</span><i aria-hidden="true" /></button>)}
       </div>
       </>}
-      <div className={styles.stageFooter}>
+      <div data-reveal="copy" className={styles.stageFooter}>
         <span className={styles.liveLabel}><i /> {sleeping ? 'Taking a little break' : welcoming ? 'Your next adventure starts here' : overview ? 'Choose your next adventure' : 'A small world. All yours.'}</span>
         <div className={styles.stageTools}>
           <button className={styles.motionToggle} type="button" aria-pressed={soundOn} onClick={toggleSound} aria-label={soundOn ? 'Mute startup sound' : 'Enable startup sound'}>{soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}<span>Sound {soundOn ? 'on' : 'off'}</span></button>

@@ -33,10 +33,10 @@ export default function Navbar() {
   return (
     <><a href="#page-content" className={styles.skip}>Skip to content</a><header className={[styles.header, scrolled || location.pathname !== '/' ? styles.scrolled : '', location.pathname === '/contact' ? styles.contactHeader : ''].join(' ')}>
       <nav className={styles.nav} aria-label="Main navigation">
-        <div className={styles.left}>{leftLinks.map(navLink)}</div>
-        <Link className={styles.wordmark} to="/" onClick={() => setOpen(false)} aria-label="Syrena, home">SYRENA</Link>
-        <div className={styles.right}>{rightLinks.map(navLink)}</div>
-        <button className={styles.menuButton} type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}>
+        <div data-nav-enter className={styles.left}>{leftLinks.map(navLink)}</div>
+        <Link data-nav-wordmark className={styles.wordmark} to="/" onClick={() => setOpen(false)} aria-label="Syrena, home">SYRENA</Link>
+        <div data-nav-enter className={styles.right}>{rightLinks.map(navLink)}</div>
+        <button data-nav-enter className={styles.menuButton} type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}>
           {open ? <X size={27} /> : <Menu size={27} />}
         </button>
       </nav>

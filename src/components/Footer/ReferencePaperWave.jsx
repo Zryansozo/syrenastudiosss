@@ -1,26 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './Footer.module.css';
-
-const MOTION_KEY = 'syrena-footer-motion';
-function savedMotion() {
-  try { return sessionStorage.getItem(MOTION_KEY); } catch { return null; }
-}
+import { useStudioMotion } from '../../context/studioMotion';
 
 export default function ReferencePaperWave() {
   const host = useRef(null);
   const stageRef = useRef(null);
   const [status, setStatus] = useState('loading');
-  const [preference, setPreference] = useState(savedMotion);
-  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const playing = preference === 'on' || (preference !== 'off' && !reduced);
+  const { enabled: playing, toggleMotion, introComplete } = useStudioMotion();
   const motionRef = useRef(playing);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(media.matches);
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
 
   useEffect(() => {
     motionRef.current = playing;
@@ -28,6 +15,7 @@ export default function ReferencePaperWave() {
   }, [playing]);
 
   useEffect(() => {
+    if (!introComplete) return;
     const controller = new AbortController();
     const observer = new IntersectionObserver(async entries => {
       if (!entries[0].isIntersecting) return;
@@ -51,16 +39,10 @@ export default function ReferencePaperWave() {
     }, { rootMargin: '450px' });
     observer.observe(host.current);
     return () => { controller.abort(); observer.disconnect(); stageRef.current?.dispose(); stageRef.current = null; };
-  }, []);
-
-  function toggleMotion() {
-    const next = playing ? 'off' : 'on';
-    setPreference(next);
-    try { sessionStorage.setItem(MOTION_KEY, next); } catch { /* Motion still works when storage is blocked. */ }
-  }
+  }, [introComplete]);
 
   return <>
-    <div ref={host} className={styles.artwork} data-paper-scene={status}
+    <div data-motion-owned ref={host} className={styles.artwork} data-paper-scene={status}
       role="img" aria-label="An ivory and indigo paper wave theatre. A surfer rides the crest carrying a cream banner that reads SYRENA, with boats and Mount Fuji between the waves.">
       <img className={styles.artworkFallback} src="/artwork/reference-paper/theatre-still.webp" alt="" aria-hidden="true" width="1672" height="941" loading="lazy" />
     </div>

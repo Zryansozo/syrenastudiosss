@@ -35,12 +35,12 @@ export default function ServiceCarousel() {
       <div className={styles.heading}>
         <div>
           <Eyebrow>EXPLORE THE POSSIBILITIES</Eyebrow>
-          <h2 id="home-service-slider-title"><span className={styles.script}>Find your current.</span><span className={styles.headline}>A sea of <em>ideas.</em></span></h2>
+          <h2 id="home-service-slider-title"><span data-reveal="strip" className={styles.script}>Find your current.</span><span data-reveal="strip" className={styles.headline}>A sea of <em>ideas.</em></span></h2>
         </div>
         <p>From your first idea to your next horizon. Find a little inspiration for what we could create together.</p>
       </div>
       <div className={styles.dragCue} id="service-slider-help"><MoveHorizontal size={20} aria-hidden="true" /><span>Drag around <span className={styles.cueSecondary}>/ click a card to dive in</span><span className={styles.srOnly}>. Use Left and Right arrow keys to turn the carousel, Home for the first service and End for the last.</span></span></div>
-      <div id="home-service-track" ref={trackRef} className={styles.track} role="region" aria-roledescription="carousel" aria-label="Explore six services" aria-describedby="service-slider-help" tabIndex={0}>
+      <div data-motion-owned id="home-service-track" ref={trackRef} className={styles.track} role="region" aria-roledescription="carousel" aria-label="Explore six services" aria-describedby="service-slider-help" tabIndex={0}>
         {services.map((item, index) => (
           <article className={styles.card} key={item.id} style={{ '--card-index': index }} data-active={active === index} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${services.length}`}>
             <Link to="/services" className={styles.poster} aria-labelledby={`service-card-${item.id}`} draggable="false">
@@ -57,7 +57,7 @@ export default function ServiceCarousel() {
           </article>
         ))}
       </div>
-      <div className={styles.navigation}>
+      <div data-reveal="action" className={styles.navigation}>
         <span className={styles.count} aria-live="polite" aria-atomic="true">{number(active + 1)} <span>/ {number(services.length)}</span><span className={styles.srOnly}>: {services[active].title.join(' ')}</span></span>
         <input ref={railRef} className={styles.rail} type="range" min="0" max="1000" step="1" defaultValue="0" aria-label="Service cards position" aria-controls="home-service-track" />
         <span className={styles.hint}>YOUR NEXT MOVE <MoveHorizontal size={16} aria-hidden="true" /></span>

@@ -1,0 +1,76 @@
+﻿.theatre {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; overscroll-behavior: none;
+  color: #f3f3f0; background: transparent; isolation: isolate;
+}
+.theatre::backdrop { background: transparent; }
+.veil, .portal, .blackout, .film { position: absolute; inset: 0; pointer-events: none; }
+.veil, .blackout { background: #000; opacity: 0; }
+.portal { overflow: hidden; }
+.portal canvas { max-width: none; }
+.film { overflow: hidden; }
+.cue {
+  position: absolute; left: var(--cue-x); top: var(--cue-y);
+  width: min(84vw, 1050px); height: min(80vh, 800px);
+  transform: translate(-50%, -50%); display: grid; place-items: center;
+  visibility: hidden; opacity: 0; clip-path: circle(0% at 50% 50%); perspective: 800px;
+}
+.pool {
+  position: absolute; width: min(100%, 68vh); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #151515 0%, #0b0b0b 49%, #030303 66%, #000 73%);
+}
+.pool::after {
+  content: ''; position: absolute; inset: 4%; border-radius: 50%;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff06 3px 4px), repeating-linear-gradient(117deg, #ffffff03 0 1px, transparent 1px 5px);
+  mask-image: radial-gradient(circle, #000 30%, transparent 71%);
+}
+.lettering {
+  position: relative; width: fit-content; max-width: 82%; text-align: center;
+  color: #f3f3f0; font: 850 clamp(3.3rem, 7.4vw, 8rem)/.9 var(--font-thunder);
+  letter-spacing: .025em; text-shadow: 1px 0 #fff3, -1px 1px #aaa4;
+}
+.lettering > span { display: block; white-space: nowrap; }
+.cue[data-kind=distant] .lettering { font-size: clamp(1.6rem, 3vw, 3rem); letter-spacing: .09em; }
+.cue[data-kind=distant] .pool { width: min(38vw, 32vh); }
+.cue[data-kind=monument] .lettering { text-align: left; }
+.cue[data-kind=identity] .lettering > span:first-child { font-size: 1.45em; line-height: .85; }
+.cue[data-kind=identity] .lettering > span:nth-child(2) { font-size: .55em; letter-spacing: .06em; margin-top: .6em; }
+.cue[data-kind=identity] .lettering > span:nth-child(2)::before { content: '— '; }
+.cue[data-kind=script] .lettering { font: italic clamp(2.3rem, 4.8vw, 5rem)/1.2 Georgia, serif; letter-spacing: -.055em; }
+.marker { position: absolute; left: -10%; top: -25%; width: 120%; height: 150%; overflow: visible; color: #d4d4d0; }
+.marker path { stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.cue[data-kind=distant] .marker { opacity: .5; }
+.fallback {
+  position: absolute; left: 50%; top: 50%; width: min(62vw, 480px); aspect-ratio: 4 / 3;
+  margin: 0; translate: -50% -50%; border-radius: 18% / 14%; border: 12px solid #172128;
+  background: radial-gradient(ellipse, #adc7d4 0%, #4b6675 55%, #070b10 95%);
+  box-shadow: 0 0 0 3px #4a5355, 0 25px 100px #000; opacity: 0; overflow: hidden;
+}
+.fallback > div { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 4px); }
+.fallback > span { position: absolute; inset: 0; display: grid; place-items: center; font: 500 clamp(10px, 2vw, 20px) var(--font-mono); color: #0a182d; }
+.theatre[data-portal=three] .fallback, .theatre[data-motion=reduced] .fallback { display: none; }
+.theatre .skip {
+  position: absolute; z-index: 3; right: max(22px, 4vw); top: max(18px, env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 10px;
+  background: #000; border: 1px solid #ffffff24; color: #aaa;
+  font: 500 10px/1.4 var(--font-mono); letter-spacing: .04em;
+}
+.skip kbd { font: inherit; font-size: 8px; color: #777; }
+.theatre .skip:hover { color: #fff; border-color: #fff8; }
+.theatre .skip:focus-visible { outline: 2px solid #ddd; outline-offset: 4px; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media(max-width:759px) {
+  .cue { left: 50%; width: 100%; height: min(76vh, 650px); }
+  .lettering { font-size: clamp(2.2rem, 9.3vw, 4.8rem); max-width: 82%; }
+  .cue[data-kind=distant] .lettering { font-size: clamp(1.4rem, 5vw, 2.2rem); }
+  .cue[data-kind=script] .lettering { font-size: clamp(2rem, 8.2vw, 4rem); }
+  .pool { width: 100%; }
+  .cue[data-kind=distant] .pool { width: 65%; }
+}
+@media(max-height:480px) and (min-width:760px) {
+  .cue { height: 90vh; }
+  .lettering { font-size: min(7vw, 19vh); }
+  .cue[data-kind=script] .lettering { font-size: min(5vw, 13vh); }
+}
+.theatre[data-motion=reduced] .pool { background: none; }
+.theatre[data-motion=reduced] .pool::after { display: none; }

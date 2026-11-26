@@ -1,0 +1,16 @@
+Syrena VHS archive artwork
+Generated with the built-in image_gen tool. No external image API or new dependency.
+Optimized using FFmpeg libwebp, quality 88, compression level 6.
+
+Asset: public/images/broadcast/archive-transmission.webp
+Dimensions: 960 x 640
+Prompt:
+Create original artwork for a small editorial photograph in SYRENA's VHS archive collage. Landscape 3:2 composition. A single small chunky cream-colored 1980s CRT television sitting on the floor of an empty deep navy studio. Unusual dramatic low-angle close-up, TV centered, view from slightly left, screen fully visible and facing camera. Screen displays only a powder-blue circular signal with butter-yellow centre, no letters or digits. Sculptural real materials but stylized risograph printed-poster character, restrained halftone shadows and fine grain. Strict harmonious palette: ink navy #102B46, background ocean navy #091E39, cream #EEE9DC, powder blue #B9CDE3, butter yellow #F1DF9D. Mysterious late-night analog broadcast, funky art-direction, strong negative space at top. Cream TV silhouette must be prominent and readable at small thumbnail scale. NO people, shells, text, words, logos, borders, collage labels, neon, purple, green or red. Entire image artwork, no surrounding mockup.
+
+Asset: public/images/broadcast/archive-cassette.webp
+Dimensions: 800 x 400; alpha transparency preserved.
+Prompt (transparent_background=true):
+One isolated chunky VHS videocassette cutout for a small avant-garde editorial website collage. True transparent background. Front face almost directly facing camera, horizontal long rectangular VHS cassette, slight visible thickness at bottom edge. Navy plastic #102B46 with cream #EEE9DC blank rectangular writing label in lower middle, two powder-blue #B9CDE3 reel windows with visible cream toothed spools, small butter-yellow #F1DF9D recording tab. A short playful curled length of loose magnetic tape extends from right edge, separated clearly from cassette. Tangible sculptural chunky 1980s object with restrained risograph print grain and halftone, clean silhouette readable at small size, soft cream edge highlights, coordinated coastal studio palette. Centered, generous transparent margin so tape is not cropped. No words, lettering, numbers, symbols, watermark, people, shell, environment, ground or backdrop. Blank cream label will receive live HTML lettering later. Object not rotated diagonally; front face level for easy typography overlay.
+
+The tuner reel is an inline SVG in BroadcastHero.jsx. Captions and cassette
+lettering remain live HTML. All collage artwork is decorative and aria-hidden.

@@ -1,3 +1,4 @@
+import { useStudioMotion } from '../../context/studioMotion';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
@@ -5,6 +6,8 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const wrap = (value, length) => ((value % length) + length) % length;
 
 export default function useOrbitCarousel(services) {
+  const { enabled } = useStudioMotion();
+  const activeRef = useRef(0), enteredRef = useRef(false);
   const trackRef = useRef(null);
   const railRef = useRef(null);
   const [active, setActive] = useState(0);
@@ -15,8 +18,8 @@ export default function useOrbitCarousel(services) {
     const cards = [...track.children];
     const links = cards.map(card => card.querySelector('a'));
     const count = cards.length;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const scene = { offset: 0, intro: motion.matches ? 1 : 0 };
+    const motion = { matches: !enabled };
+    const scene = { offset: activeRef.current, intro: motion.matches || enteredRef.current ? 1 : 0 };
     let spacing = 350;
     let step = .5;
     let width = 0;
@@ -25,7 +28,7 @@ export default function useOrbitCarousel(services) {
     let drag;
     let wheelTimer;
     let suppressClickUntil = 0;
-    let entered = false;
+    let entered = enteredRef.current;
     let inView = false;
     let dead = false;
 
@@ -58,7 +61,7 @@ export default function useOrbitCarousel(services) {
     function commit(focusCard = false) {
       scene.offset = wrap(Math.round(scene.offset), count);
       const index = scene.offset;
-      setActive(index);
+      setActive(index);activeRef.current = index;
       rail.value = String(index / (count - 1) * 1000);
       rail.style.setProperty('--progress', `${index / (count - 1) * 100}%`);
       rail.setAttribute('aria-valuetext', `${index + 1} of ${count}: ${services[index].title.join(' ')}`);
@@ -201,11 +204,6 @@ export default function useOrbitCarousel(services) {
       entrance?.paused(paused);
     }
 
-    function motionChange() {
-      stop(); release(); entrance?.kill();
-      scene.intro = 1;
-      commit();
-    }
     const preventDrag = event => event.preventDefault();
     const events = { pointerdown: down, pointermove: move, pointercancel: end, lostpointercapture: lostCapture, keydown: keys, dragstart: preventDrag };
     track.dataset.ready = 'true';
@@ -215,7 +213,7 @@ export default function useOrbitCarousel(services) {
     window.addEventListener('pointerup', end);
     rail.addEventListener('input', railInput);
     rail.addEventListener('keydown', railKeys);
-    motion.addEventListener('change', motionChange);
+
     document.addEventListener('visibilitychange', visibility);
     const resizeObserver = new ResizeObserver(() => resize());
     resizeObserver.observe(track);
@@ -224,7 +222,7 @@ export default function useOrbitCarousel(services) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       if (inView && !entered) {
-        entered = true;
+        entered = true;enteredRef.current = true;
         if (motion.matches) { scene.intro = 1; render(); }
         else entrance = gsap.to(scene, { intro: 1, duration: .9, ease: 'power3.out', onUpdate: render });
       }
@@ -241,13 +239,13 @@ export default function useOrbitCarousel(services) {
       window.removeEventListener('pointerup', end);
       rail.removeEventListener('input', railInput);
       rail.removeEventListener('keydown', railKeys);
-      motion.removeEventListener('change', motionChange);
+
       document.removeEventListener('visibilitychange', visibility);
       gsap.set(cards, { clearProps: 'transform,opacity,visibility' });
       cards.forEach(card => { card.inert = false; card.removeAttribute('aria-hidden'); });
       delete track.dataset.ready;
     };
-  }, [services]);
+  }, [services, enabled]);
 
   return { trackRef, railRef, active };
 }

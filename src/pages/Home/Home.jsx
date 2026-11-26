@@ -1,7 +1,5 @@
-﻿import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import PageTransition from '../../components/PageTransition/PageTransition';
-import PostCard3D from '../../components/HeroPostcard/HeroPostcard';
+import BroadcastHero from '../../components/BroadcastHero/BroadcastHero';
 import { Action, Eyebrow, SeaMark, StudioCTA, CapabilityCards } from '../../components/Studio/StudioKit';
 import ServiceCarousel from '../../components/ServiceCarousel/ServiceCarousel';
 import styles from './Home.module.css';
@@ -10,29 +8,9 @@ import ProjectSwitch from '../../components/ProjectSwitch/ProjectSwitch';
 
 export default function Home() {
  return <PageTransition><div className={'studio-page '+styles.page}>
-  <section className={styles.hero} aria-label="Syrena Studios"><h1 id="home-title" className={styles.srOnly}>Syrena Studios</h1>
-          <div className={styles.heroScene} aria-hidden="true">
-            <picture><source media="(max-width: 760px)" srcSet="/images/hero/hero-coast-v3-mobile.webp" /><img src="/images/hero/hero-coast-v3.webp" alt="" fetchPriority="high" width="1672" height="941" /></picture>
-          </div>
-          <div className={styles.heroBottomFade} aria-hidden="true" />
-          <div className={styles.heroSideLabels} aria-hidden="true">
-            <span>THE SYRENA EDIT</span>
-            <span>SOMEWHERE BETWEEN IDEAS &amp; THE SEA</span>
-          </div>
-          <div className={styles.heroComposition}>
-            <div className={styles.heroNote} aria-hidden="true">
-              <span>A little note, <br />from our world to <br />yours.</span>
-              <svg viewBox="0 0 110 50" fill="none"><path d="M2 4c5 38 48 44 92 19M78 8l19 14-18 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </div>
-            <div className={styles.postcard}><PostCard3D /></div>
-          </div>
-          <div className={styles.heroIntro}>
-            <p>Thoughtful brands. Expressive websites.<br />Ideas with a little more depth. Welcome to the world of Syrena.</p>
-            <Link to="/contact" className={styles.heroCta}>Dive into a new current <ArrowRight size={18} aria-hidden="true" /></Link>
-          </div>
-        </section>
+  <BroadcastHero/>
   <div className={styles.flow}>
-  <div className="studio-ribbon studio-wrap"><span>STRATEGY WITH DEPTH</span><SeaMark/><span>DESIGN WITH CHARACTER</span><SeaMark/><span>A FRESH CREATIVE CURRENT</span></div>
+  <div data-reveal="strip" className="studio-ribbon studio-wrap"><span>STRATEGY WITH DEPTH</span><SeaMark/><span>DESIGN WITH CHARACTER</span><SeaMark/><span>A FRESH CREATIVE CURRENT</span></div>
   <section id="below-the-surface" className={'studio-wrap studio-section '+styles.intro} aria-labelledby="home-about-title">
     <div className={styles.aboutPoster}>
       <div className={styles.aboutEdition}>
@@ -41,20 +19,20 @@ export default function Home() {
       </div>
 
       <h2 id="home-about-title">
-        <span className={styles.aboutScript}>Small beginnings.</span>{' '}
-        <span className={styles.aboutHeadline}><span>Wide-open</span> horizons.</span>
+        <span data-reveal="strip" className={styles.aboutScript}>Small beginnings.</span>{' '}
+        <span data-reveal="strip" className={styles.aboutHeadline}><span>Wide-open</span> horizons.</span>
       </h2>
 
       <div className={styles.aboutCollage} aria-hidden="true">
-        <div className={styles.aboutPortrait}>
+        <div data-reveal="art" className={styles.aboutPortrait}>
           <img src="/images/about/wavy-lens.webp" alt="" width="1056" height="792" loading="lazy" />
         </div>
-        <div className={styles.aboutPostcard}>
+        <div data-reveal="art" className={styles.aboutPostcard}>
           <img src="/images/about/lighthouse-postcard.webp" alt="" width="900" height="600" loading="lazy" />
           <span>From the Syrena coast</span>
         </div>
-        <img className={styles.aboutShell} src="/images/about/chrome-shell.webp" alt="" width="600" height="600" loading="lazy" />
-        <div className={styles.aboutStamp}>
+        <img data-reveal="art" className={styles.aboutShell} src="/images/about/chrome-shell.webp" alt="" width="600" height="600" loading="lazy" />
+        <div data-reveal="art" className={styles.aboutStamp}>
           <SeaMark kind="wave" />
           <span>Curious by nature</span>
         </div>
@@ -68,9 +46,9 @@ export default function Home() {
       </div>
     </div>
   </section>
-  <section className="studio-wrap studio-section"><div className="studio-split-heading"><div><Eyebrow>WHAT WE’RE HERE TO CREATE</Eyebrow><h2>A little depth.<br/><em>A lot of possibility.</em></h2></div><p>Start with one idea or connect a few. We’ll help shape a direction that makes sense for your next chapter.</p></div><CapabilityCards/></section>
+  <section className="studio-wrap studio-section"><div className="studio-split-heading"><div><Eyebrow>WHAT WE’RE HERE TO CREATE</Eyebrow><h2><span className="studio-reveal-line" data-reveal="heading">A little depth.</span><span className="studio-reveal-line" data-reveal="heading"><em>A lot of possibility.</em></span></h2></div><p>Start with one idea or connect a few. We’ll help shape a direction that makes sense for your next chapter.</p></div><CapabilityCards/></section>
   <ServiceCarousel/>
-  <ProjectSwitch />
+  <ProjectSwitch/>
   <CalendarBlog/>
   <StudioCTA showDivider={false} variant="invitation"/>
   </div>

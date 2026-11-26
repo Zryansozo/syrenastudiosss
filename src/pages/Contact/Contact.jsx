@@ -55,7 +55,7 @@ export default function Contact() {
           <p><strong>FOR MORE INFO, REACH OUT AT:</strong><br /><a href="mailto:hello@syrena.agency">HELLO@SYRENA.AGENCY</a></p>
           <p className={styles.studioInfo}><strong>SYRENA STUDIO</strong><br />BRANDING, DESIGN & DIGITAL</p>
         </div>
-        {ready ? <div className={styles.ready}>
+        {ready ? <div data-motion-owned className={styles.ready}>
           <h2 ref={resultRef} tabIndex={-1}>YOUR BRIEF IS READY.</h2>
           <p>Nothing has been sent yet. Open your email draft, review it, and send it when you’re ready.</p>
           <pre data-lenis-prevent>{brief}</pre>
@@ -65,11 +65,11 @@ export default function Contact() {
           <button className={styles.editButton} type="button" onClick={edit}><ArrowLeft size={16} aria-hidden="true" /> Back to edit</button>
         </div> : <form className={styles.form} onSubmit={submit}>
           <div className={styles.fieldGrid}>
-            <label>NAME<input ref={nameRef} name="name" value={data.name} onChange={update} autoComplete="name" required maxLength={100} /></label>
-            <label>EMAIL<input name="email" type="email" value={data.email} onChange={update} autoComplete="email" required maxLength={150} /></label>
+            <label data-reveal="copy">NAME<input ref={nameRef} name="name" value={data.name} onChange={update} autoComplete="name" required maxLength={100} /></label>
+            <label data-reveal="copy">EMAIL<input name="email" type="email" value={data.email} onChange={update} autoComplete="email" required maxLength={150} /></label>
           </div>
-          <label>PHONE NUMBER<input name="phone" type="tel" value={data.phone} onChange={update} autoComplete="tel" maxLength={40} /></label>
-          <label>MESSAGE<textarea name="message" value={data.message} onChange={update} required rows={8} maxLength={2000} /></label>
+          <label data-reveal="copy">PHONE NUMBER<input name="phone" type="tel" value={data.phone} onChange={update} autoComplete="tel" maxLength={40} /></label>
+          <label data-reveal="copy">MESSAGE<textarea name="message" value={data.message} onChange={update} required rows={8} maxLength={2000} /></label>
           <button type="submit" className={styles.submit}>PREVIEW MESSAGE <ArrowUpRight size={20} aria-hidden="true" /></button>
           <p className={styles.fineprint}>Preview your message, then send it through your email app.</p>
         </form>}

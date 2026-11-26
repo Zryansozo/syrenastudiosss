@@ -1,64 +1,21 @@
-import React, { useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import { useLenis } from '../../context/SmoothScrollContext';
+import { useStudioMotion } from '../../context/studioMotion';
+import useElementReveals from '../../hooks/useElementReveals';
 import styles from './PageTransition.module.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const pageVariants = {
-  initial: {
-    opacity: 0,
-    y: 24,
-  },
-  enter: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.16, 1, 0.3, 1],
-      when: 'beforeChildren',
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -16,
-    transition: {
-      duration: 0.35,
-      ease: [0.65, 0, 0.35, 1],
-    },
-  },
-};
-
 export default function PageTransition({ children }) {
-  const reducedMotion = useReducedMotion();
+  const root = useRef(null);
+  const { pathname, hash } = useLocation();
   const { scrollTo } = useLenis();
-
+  const { enabled, setPageReady } = useStudioMotion();
+  useElementReveals(root, pathname);
+  useEffect(() => { setPageReady(true); }, [setPageReady]);
   useEffect(() => {
-    // Reset scroll position on route enter
-    scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
-
-    // Refresh GSAP ScrollTrigger calculations
-    const timeout = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-
-    return () => clearTimeout(timeout);
-  }, [scrollTo]);
-
-  return (
-    <motion.main
-      id="page-content"
-      tabIndex={-1}
-      className={styles.pageTransitionWrap}
-      variants={pageVariants}
-      initial={reducedMotion ? false : 'initial'}
-      animate="enter"
-      exit={reducedMotion ? undefined : 'exit'}
-    >
-      {children}
-    </motion.main>
-  );
+    if (!hash) { scrollTo(0, { immediate:true }); window.scrollTo(0,0); }
+  }, [pathname, hash, scrollTo]);
+  return <motion.main ref={root} id="page-content" tabIndex={-1} className={styles.pageTransitionWrap}
+    initial={false} animate={{opacity:1}} exit={enabled?{opacity:0}:undefined} transition={{duration:.16}}>{children}</motion.main>;
 }

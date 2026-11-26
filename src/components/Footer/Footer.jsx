@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { IconBrandGithubFilled as Github, IconBrandInstagram as Instagram, IconBrandYoutubeFilled as Youtube } from '@tabler/icons-react';
 import ReferencePaperWave from './ReferencePaperWave';
 import styles from './Footer.module.css';
+import useElementReveals from '../../hooks/useElementReveals';
 
 const navigation = [['Home', '/'], ['Contact', '/contact'], ['Work', '/work'], ['Journal', '/#studio-journal']];
 
@@ -12,6 +13,8 @@ function XMark() {
 
 export default function Footer() {
   const location = useLocation();
+  const root = useRef(null);
+  useElementReveals(root, location.pathname);
   const siteUrl = encodeURIComponent(window.location.origin);
   useEffect(() => {
     if (location.pathname !== '/' || location.hash !== '#studio-journal') return;
@@ -30,17 +33,17 @@ export default function Footer() {
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [location.pathname, location.hash, location.key]);
 
-  return <footer className={styles.footer}>
+  return <footer ref={root} className={styles.footer}>
     <ReferencePaperWave />
     <div className={styles.content}>
-      <Link to="/" className={styles.brand} aria-label="Syrena home">
+      <Link data-reveal="heading" to="/" className={styles.brand} aria-label="Syrena home">
         <img src="/artwork/reference-paper/wave-mark.svg" width="76" height="77" alt="" />
         <span>SYRENA</span>
       </Link>
       <nav className={styles.navigation} aria-label="Footer navigation">
-        {navigation.map(([name, to]) => <Link key={name} to={to}>{name}</Link>)}
+        {navigation.map(([name, to]) => <Link data-reveal="action" key={name} to={to}>{name}</Link>)}
       </nav>
-      <div className={styles.socials} aria-label="Social links">
+      <div data-reveal="action" className={styles.socials} aria-label="Social links">
         <a href={`https://twitter.com/intent/tweet?url=${siteUrl}&text=Syrena%20Studio`} target="_blank" rel="noopener noreferrer" aria-label="Share Syrena on X (opens in a new tab)"><XMark /></a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram (opens in a new tab)"><Instagram strokeWidth={1.7} /></a>
         <a href="https://www.youtube.com/results?search_query=Syrena+Studio" target="_blank" rel="noopener noreferrer" aria-label="Find Syrena Studio on YouTube (opens in a new tab)"><Youtube strokeWidth={1.7} /></a>

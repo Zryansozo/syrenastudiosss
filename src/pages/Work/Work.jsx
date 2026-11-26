@@ -40,7 +40,7 @@ function ConceptArt({ concept }) {
 
 function ProjectCard({ concept, number, onOpen }) {
   return (
-    <article id={concept.id} className={styles.project} data-file={concept.id} aria-labelledby={concept.id + '-title'}>
+    <article data-reveal="card" id={concept.id} className={styles.project} data-file={concept.id} aria-labelledby={concept.id + '-title'}>
       <div className={styles.projectFace}>
         <div className={styles.projectArt}><ConceptArt concept={concept} /></div>
         <div className={styles.projectCopy}>
@@ -72,7 +72,7 @@ function ProjectShelf({ onOpen }) {
           <FolderOpen size={22} aria-hidden="true" />
           <h3 id="work-shelf-title">Project shelf</h3>
         </div>
-        <div className={styles.filters} role="group" aria-label="Filter the project shelf">
+        <div data-reveal="action" className={styles.filters} role="group" aria-label="Filter the project shelf">
           {collections.map((name) => (
             <button key={name} type="button" aria-pressed={collection === name} onClick={() => setCollection(name)}>{name}</button>
           ))}
@@ -142,11 +142,11 @@ export default function Work() {
         <header className={'studio-wrap ' + styles.hero}>
           <div className={styles.heroCopy}>
             <Eyebrow>SELECTED WORK / SYRENA STUDIOS</Eyebrow>
-            <h1>Good work.<br /><em>Loud ideas.</em></h1>
+            <h1><span className="studio-reveal-line" data-reveal="heading">Good work.</span><span className="studio-reveal-line" data-reveal="heading"><em>Loud ideas.</em></span></h1>
             <p>Brand, digital, and content with a point of view. See how we take an idea from strategy to something you can put out in the world.</p>
-            <a className={styles.jump} href="#work-projects">Explore the work <ArrowDown size={19} aria-hidden="true" /></a>
+            <a data-reveal="action" className={styles.jump} href="#work-projects">Explore the work <ArrowDown size={19} aria-hidden="true" /></a>
           </div>
-          <div className={styles.heroArt}>
+          <div data-reveal="art" className={styles.heroArt}>
             <svg className={styles.pressContours} viewBox="0 0 640 430" fill="none" aria-hidden="true">
               <path d="M45 354C22 268 44 160 125 97C220 23 378 39 498 75C590 102 624 183 594 242C566 297 464 321 388 320" />
               <path d="M62 354C39 268 64 169 137 111C223 43 374 54 493 91C575 116 606 182 580 235C554 286 457 305 388 305" />
@@ -169,11 +169,11 @@ export default function Work() {
         <section className={'studio-wrap ' + styles.signoff} aria-labelledby="work-signoff-title">
           <div className={styles.signoffCopy}>
             <Eyebrow>WORK WITH SYRENA</Eyebrow>
-            <h2 id="work-signoff-title">What are you<br /><em>building next?</em></h2>
+            <h2 id="work-signoff-title"><span className="studio-reveal-line" data-reveal="heading">What are you</span><span className="studio-reveal-line" data-reveal="heading"><em>building next?</em></span></h2>
             <p>Tell us what you want to launch, change, or grow.</p>
             <Action>Get in touch</Action>
           </div>
-          <img className={styles.signoffArt} src="/images/work/contact-dispatch.webp" alt="" width="1536" height="1024" loading="lazy" />
+          <img data-reveal="art" className={styles.signoffArt} src="/images/work/contact-dispatch.webp" alt="" width="1536" height="1024" loading="lazy" />
         </section>
 
         <dialog className={'studio-dialog ' + styles.dialog} data-file={selected.id} ref={dialog} data-lenis-prevent aria-labelledby="work-concept-title" onCancel={closeConcept} onClick={(event) => { if (event.target === event.currentTarget) closeConcept(); }}>
