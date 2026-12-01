@@ -14,7 +14,7 @@
 .heroCopy { min-width: 0; }
 .kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 24px; }
 .kicker > span { width: 7px; height: 7px; background: var(--electric); border-radius: 50%; }
-.heroCopy h1 { font-size: clamp(3.6rem, 6.5vw, 7rem); line-height: .96; font-weight: 800; margin: 0 0 28px; }
+.heroCopy h2 { font-size: clamp(3.6rem, 6.5vw, 7rem); line-height: .96; font-weight: 800; margin: 0 0 28px; }
 .italic { display: inline-block; }
 .heroCopy > p { max-width: 445px; font-size: .98rem; margin-bottom: 30px; }
 .pillLink { display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 17px 24px; border-radius: 100px; background: var(--electric); border: 1px solid var(--ink); color: var(--white); font-size: .82rem; font-weight: 700; transition: background .2s, transform .2s, box-shadow .2s; text-decoration: none; }
@@ -136,10 +136,10 @@
 .textLink { display: inline-flex; align-items: center; gap: 9px; color: var(--white); border-bottom: 1px solid currentColor; padding: 7px 0; font-size: .8rem; font-weight: 600; }
 .textLink:hover { color:var(--butter); border-color:var(--butter); }
 .closingNote { display: block; border-top: 1px solid rgba(32,43,70,.3); margin-top: 80px; padding-top: 25px; font-size: .6rem; }
-@media (min-width: 1600px) { .heroCopy h1 { font-size: 6.2rem; } }
+@media (min-width: 1600px) { .heroCopy h2 { font-size: 6.2rem; } }
 @media (max-width: 1050px) {
   .about { --page-gutter: 5vw; }
-  .heroCopy h1 { font-size: clamp(3.2rem, 6vw, 4.5rem); }
+  .heroCopy h2 { font-size: clamp(3.2rem, 6vw, 4.5rem); }
   .heroGrid { gap: 4%; }
   .sticker { right: -12px; width: 95px; height: 95px; }
   .story { gap: 7%; }
@@ -156,7 +156,7 @@
 @media (max-width: 780px) {
   .hero { padding-top: 115px; }
   .heroGrid { grid-template-columns: 1fr; gap: 50px; padding-top: 40px; }
-  .heroCopy h1 { font-size: clamp(3.8rem, 10vw, 5.6rem); }
+  .heroCopy h2 { font-size: clamp(3.8rem, 10vw, 5.6rem); }
   .heroCopy > p { max-width: 540px; }
   .heroArt { width: min(80%, 450px); margin: 0 auto; }
   .heroBottom { font-size: .47rem; gap: 12px; }
@@ -202,7 +202,7 @@
   .heroTop { align-items: flex-start; }
   .heroTop .eyebrow { font-size: .54rem; max-width: 170px; line-height: 1.6; }
   .edition { font-size: .5rem; }
-  .heroCopy h1 { font-size: clamp(3rem, 11vw, 4.3rem); }
+  .heroCopy h2 { font-size: clamp(3rem, 11vw, 4.3rem); }
   .heroCopy > p { font-size: .88rem; }
   .heroArt { width: 92%; }
   .artIndex { font-size: .47rem; }

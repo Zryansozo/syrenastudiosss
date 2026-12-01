@@ -1,0 +1,15 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--powder-blue);
+  touch-action: none;
+  will-change: opacity;
+}
+.progress {
+  position: absolute;
+  inset: auto 0 max(8vh, 32px);
+  text-align: center;
+  font: 600 .8rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

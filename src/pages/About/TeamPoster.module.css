@@ -1,0 +1,169 @@
+.poster {
+  color: var(--paper-cream);
+  background: var(--ocean-navy) url('/images/about/team/midnight-surf.webp') center bottom / 100% auto no-repeat;
+  padding: clamp(104px, 9vw, 140px) max(4.5vw, calc((100vw - 1440px) / 2)) clamp(54px, 6vw, 104px);
+  isolation: isolate;
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--signature-blue) 35%, transparent);
+}
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/images/postcard-paper-grain.svg') repeat;
+  opacity: .075;
+  z-index: -1;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--powder-blue);
+  font: 600 .67rem/1.3 var(--font-mono);
+  letter-spacing: .17em;
+}
+.kicker svg { width: 28px; height: 18px; fill: none; stroke: var(--signature-blue); stroke-width: 2.4; }
+.kicker::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .29; margin-left: 6px; }
+.heading { padding: 26px 0 8px; }
+.poster .heading h1 {
+  margin: 0;
+  font: 700 clamp(3.4rem, 6.3vw, 7rem)/.98 var(--font-heading);
+  letter-spacing: -.055em;
+  color: var(--paper-cream);
+  text-wrap: initial;
+}
+.heading h1 em {
+  display: inline-block;
+  position: relative;
+  color: var(--butter-yellow);
+  font: italic 400 1.02em/1 Georgia, serif;
+  letter-spacing: -.075em;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+.heading h1 em svg { width: 97%; height: .12em; position: absolute; left: 3%; bottom: -.11em; fill: none; stroke: var(--soft-coral); stroke-width: 2.6; stroke-linecap: round; }
+.poster .heading p { margin: 18px 0 0; color: var(--powder-blue); font: 400 clamp(.87rem, 1.22vw, 1.15rem)/1.5 var(--font-body); }
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.3%;
+  list-style: none;
+  padding: 0;
+  margin: clamp(30px, 4vw, 58px) 0 0;
+}
+.member {
+  --offset: 0px;
+  --tilt: -4deg;
+  --mark: var(--butter-yellow);
+
+  position: relative;
+  min-width: 0;
+  padding: var(--offset) 0 calc(24px - var(--offset));
+}
+.member[data-person='stripes'] { --offset: 18px; --tilt: 3deg; --mark: var(--soft-coral); }
+.member[data-person='hoodie'] { --offset: 4px; --tilt: -2deg; --mark: var(--signature-blue); }
+.member[data-person='wave'] { --offset: 24px; --tilt: 4deg; --mark: var(--butter-yellow); }
+.member[data-person='sketchbook'] { --offset: 9px; --tilt: -4deg; --mark: var(--soft-coral); }
+.portrait {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0 0 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.art { position: relative; isolation: isolate; display: block; width: 100%; height: clamp(240px, 27vw, 408px); }
+.stage { position: relative; isolation: isolate; margin-top: clamp(36px, 4vw, 65px); }
+.stage .lineup { margin: 0; }
+.paperScene { position: absolute; left: 68%; width: 30%; height: 22%; top: 39%; z-index: -2; overflow: visible; transform: rotate(-9deg); }
+[data-person='stripes'] .paperScene { width: 43%; left: -2%; top: 37%; transform: rotate(-12deg); }
+[data-person='hoodie'] .paperScene { width: 34%; left: 66%; top: 49%; transform: rotate(16deg); }
+[data-person='wave'] .paperScene { width: 41%; left: 0; top: 15%; transform: rotate(8deg); }
+[data-person='sketchbook'] .paperScene { width: 37%; left: 1%; top: 62%; transform: rotate(-11deg); }
+.sun, .satellite, .boat, .sunLines { transition: transform .55s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+.portrait:is(:focus-visible, [aria-pressed='true']) .sun { transform: translateY(-11px) rotate(12deg); }
+.portrait:is(:focus-visible, [aria-pressed='true']) .satellite { transform: translate(8px, -7px); }
+.portrait:is(:focus-visible, [aria-pressed='true']) .boat { transform: rotate(-7deg) translateY(-6px); }
+.portrait:is(:focus-visible, [aria-pressed='true']) .sunLines { transform: scale(1.12); }
+@media (hover: hover) {
+  .portrait:hover .boat { transform: translate(5px, -6px) rotate(-7deg); }
+  .portrait:hover .sun { transform: translateY(-11px) rotate(12deg); }
+  .portrait:hover .satellite { transform: translate(8px, -7px); }
+  .portrait:hover .sunLines { transform: scale(1.12); }
+}
+.ground { position: absolute; z-index: -1; width: 57%; height: 2.4%; bottom: 1.9%; left: 23%; border-radius: 50%; background: var(--signature-blue); opacity: .23; transform: rotate(-3deg); }
+.doodle {
+  position: absolute; z-index: 1; left: 4%; top: 12%; width: 21%;
+  color: var(--mark); pointer-events: none; transform: rotate(-12deg);
+  transition: transform .28s;
+}
+.doodle svg { display: block; width: 100%; }
+[data-person='stripes'] .doodle { left: 75%; top: 21%; width: 25%; }
+[data-person='hoodie'] .doodle { left: -3%; top: 64%; width: 27%; }
+[data-person='wave'] .doodle { left: 76%; top: 16%; width: 21%; }
+[data-person='sketchbook'] .doodle { left: 0; top: 17%; }
+.figure { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .3s var(--ease-out); transform-origin: 50% 90%; pointer-events: none; }
+.figure + .figure { visibility: hidden; }
+.figure[data-ready='true'] { visibility: visible; }
+.art:has(.figure[data-ready='true']) .figure:first-of-type { visibility: hidden; }
+.caption { display: block; margin-top: 8px; padding: .17em .75em .26em; transform: rotate(var(--tilt)); color: var(--ocean-navy); background: var(--paper-cream); clip-path: polygon(2% 5%, 34% 0, 77% 4%, 99% 1%, 97% 28%, 100% 48%, 98% 68%, 99% 94%, 72% 100%, 40% 96%, 0 100%, 2% 68%, 0 40%); font: italic 500 clamp(1.02rem, 1.65vw, 1.6rem)/1.2 'Segoe Print', 'Bradley Hand', Georgia, serif; }
+.thought {
+  position: absolute; z-index: 2; right: 1%; top: 1%;
+  padding: .4em .7em .46em; border-radius: 48% 49% 45% 20% / 45% 54% 47% 25%;
+  background: var(--butter-yellow); color: var(--ocean-navy);
+  font: italic 600 clamp(.75rem, .97vw, .98rem)/1.3 Georgia, serif;
+  opacity: 0; transform: translateY(4px) rotate(-6deg); transition: opacity .2s, transform .25s;
+}
+.thought::after { content: ''; position: absolute; bottom: -6px; left: 13%; width: 10px; height: 8px; background: inherit; clip-path: polygon(10% 0, 100% 0, 0 100%); }
+.portrait:is(:focus-visible, [aria-pressed='true']) .thought { opacity: 1; transform: rotate(3deg); }
+.portrait:is(:focus-visible, [aria-pressed='true']) .doodle { transform: rotate(8deg) scale(1.12); }
+@media (hover: hover) {
+  .portrait:hover .thought { opacity: 1; transform: rotate(3deg); }
+  .portrait:hover .figure { transform: translateY(-4px) rotate(-1.25deg); }
+  .portrait:hover .doodle { transform: rotate(8deg) scale(1.12); }
+}
+.controls { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .poster[data-motion='true'][data-entered='false'] .member { opacity: 0; }
+  .poster[data-motion='true'][data-entered='true'] .member { animation: arrive .65s var(--ease-out) both; animation-delay: calc(var(--order) * 95ms); }
+  .poster[data-motion='true'][data-entered='true'] .doodle svg { animation: drawIn .45s ease-out both; animation-delay: calc(.3s + var(--order) * 95ms); }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(17px); } to { opacity: 1; transform: none; } }
+@keyframes drawIn { from { opacity: 0; transform: scale(.67) rotate(-12deg); } to { opacity: 1; transform: none; } }
+.poster[data-motion='false'] :is(.figure, .thought, .doodle, .sun, .satellite, .boat, .sunLines) { transition: none; }
+.poster[data-motion='false'] .portrait:hover .figure { transform: none; }
+@media (min-width: 681px) and (max-width: 950px) {
+  .heading { display: block; }
+  .poster .heading p { margin-top: 16px; }
+  .art { height: 26vw; }
+}
+@media (max-width: 680px) {
+  .poster { padding: 100px 0 44px; background-image: url('/images/about/team/midnight-surf-mobile.webp'); background-size: 100% 100%; }
+  .kicker, .heading { margin-inline: 6vw; }
+  .kicker { font-size: .58rem; gap: 8px; }
+  .kicker svg { width: 22px; }
+  .heading { display: block; padding-top: 20px; }
+  .poster .heading h1 { font-size: clamp(2.65rem, 10.6vw, 4.25rem); }
+  .poster .heading p { margin: 16px 0 0; }
+  .lineup {
+    --slot: min(52vw, 250px);
+    display: flex; gap: 4vw; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 5px calc((100% - var(--slot)) / 2) 10px;
+    scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 16px;
+  }
+  .stage { margin-top: 16px; }
+  .lineup::-webkit-scrollbar { display: none; }
+  .member { flex: 0 0 var(--slot); scroll-snap-align: center; padding: 0; }
+  .art { height: clamp(245px, 37svh, 330px); }
+  .caption { font-size: 1.25rem; }
+  .controls { display: flex; width: max-content; margin: 4px auto 0; padding: 3px; border-radius: 30px; background: var(--ocean-navy); justify-content: center; align-items: center; gap: 18px; }
+  .controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--signature-blue); border-radius: 50%; background: none; color: var(--paper-cream); cursor: pointer; }
+  .controls button:disabled { opacity: .35; cursor: default; }
+  .controls svg { width: 19px; }
+  .controls span { color: var(--powder-blue); font: 600 .69rem var(--font-mono); letter-spacing: .14em; }
+}

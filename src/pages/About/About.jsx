@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Plus, Check, MousePointer2, MoveUpRight } from 'lucide-react';
 import PageTransition from '../../components/PageTransition/PageTransition';
+import TeamPoster from './TeamPoster';
 import styles from './About.module.css';
 
 const disciplines = [
@@ -72,12 +73,13 @@ export default function About() {
   return (
     <PageTransition>
       <div className={styles.about}>
+        <TeamPoster />
         <section className={styles.hero} aria-labelledby="about-title">
           <div className={styles.heroTop}><span data-reveal="label" className={styles.eyebrow}>INDEPENDENT MINDS. SHARED CURIOSITY.</span><span className={styles.edition}>THE STUDIO / 001</span></div>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <span className={styles.kicker}><span /> A NEW CREATIVE CURRENT</span>
-              <h1 id="about-title">Serious craft.<br /><span className={styles.italic}>Playful souls.</span></h1>
+              <h2 id="about-title">Serious craft.<br /><span className={styles.italic}>Playful souls.</span></h2>
               <p>We’re building a creative digital studio for brands with something to say. Strategy, design, and that little spark that makes people look twice—this is the world we want to create.</p>
               <Link data-reveal="action" to="/contact" className={styles.pillLink}>Meet your creative partners <ArrowUpRight size={20} aria-hidden="true" /></Link>
               <a href="#studio-story" className={styles.scrollLink}>SCROLL INTO OUR WORLD <ArrowRight size={15} aria-hidden="true" /></a>
