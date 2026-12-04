@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Stored invalid and duplicate service IDs filtered",
+    "Reduced motion defaults to static controls",
+    "Touch drag loads satchel",
+    "Single-service receipt",
+    "Long message stays within viewport",
+    "Optional phone can remain empty",
+    "Long receipt PDF produced",
+    "Unavailable storage still supports complete flow"
+  ]
+}

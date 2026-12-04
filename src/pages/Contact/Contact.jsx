@@ -1,79 +1,37 @@
-import { useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Copy, Download, ArrowLeft } from 'lucide-react';
+import { useEffect } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import PageTransition from '../../components/PageTransition/PageTransition';
+import { useProjectDraft } from '../../context/projectDraft';
+import ProjectReceipt from '../../components/ProjectReceipt/ProjectReceipt';
+import { draftServices } from '../../components/ProjectReceipt/draft';
 import styles from './Contact.module.css';
 
 export default function Contact() {
-  const [params] = useSearchParams();
-  const resultRef = useRef(null);
-  const nameRef = useRef(null);
-  const [data, setData] = useState({ name: '', email: '', phone: '', message: '' });
-  const [ready, setReady] = useState(false);
-  const [copyStatus, setCopyStatus] = useState('');
-  const update = event => setData(previous => ({ ...previous, [event.target.name]: event.target.value }));
-  const brief = [
-    'Hello Syrena,', '', data.message, '',
-    `Name: ${data.name}`, `Email: ${data.email}`,
-    ...(data.phone ? [`Phone: ${data.phone}`] : []),
-    ...(params.get('interest') ? [`Interested in: ${params.get('interest')}`] : []),
-  ].join('\n');
-  const mailto = `mailto:hello@syrena.agency?subject=${encodeURIComponent(`A new idea from ${data.name}`)}&body=${encodeURIComponent(brief)}`;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(brief);
-      setCopyStatus('Brief copied. It’s ready to paste into your email.');
-    } catch {
-      setCopyStatus('Copy is unavailable here. You can download your brief instead.');
-    }
-  };
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([brief], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'syrena-project-brief.txt';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-  const submit = event => {
-    event.preventDefault();
-    setCopyStatus('');
-    setReady(true);
-    requestAnimationFrame(() => resultRef.current?.focus());
-  };
-  const edit = () => {
-    setReady(false);
-    requestAnimationFrame(() => nameRef.current?.focus());
-  };
-
-  return <PageTransition>
-    <div className={styles.page}>
+  const [params] = useSearchParams(), navigate = useNavigate();
+  const { draft, ensureDraft, updateContact, setInterest, prepareReceipt } = useProjectDraft();
+  const interest = params.get('interest');
+  useEffect(() => { ensureDraft(); if (interest) setInterest(interest); }, [ensureDraft, setInterest, interest]);
+  const update = event => updateContact(event.target.name, event.target.value);
+  const submit = event => { event.preventDefault(); prepareReceipt(); navigate('/contact/receipt'); };
+  return <PageTransition><div className={styles.page}>
+    <header className={styles.introduction}><span>FROM THE COUNTER TO THE STUDIO</span><h1>Bring your <em>good idea.</em></h1><p>A few details from you. A little possibility from us.</p></header>
+    {draft && <div className={styles.contactLayout}>
       <section className={styles.card} aria-labelledby="contact-title">
-        <h1 id="contact-title" className={styles.title}>CONTACT</h1>
-        <div className={styles.contactInfo}>
-          <p><strong>FOR MORE INFO, REACH OUT AT:</strong><br /><a href="mailto:hello@syrena.agency">HELLO@SYRENA.AGENCY</a></p>
-          <p className={styles.studioInfo}><strong>SYRENA STUDIO</strong><br />BRANDING, DESIGN & DIGITAL</p>
-        </div>
-        {ready ? <div data-motion-owned className={styles.ready}>
-          <h2 ref={resultRef} tabIndex={-1}>YOUR BRIEF IS READY.</h2>
-          <p>Nothing has been sent yet. Open your email draft, review it, and send it when you’re ready.</p>
-          <pre data-lenis-prevent>{brief}</pre>
-          <a className={styles.submit} href={mailto}>OPEN EMAIL DRAFT <ArrowUpRight size={20} aria-hidden="true" /></a>
-          <div className={styles.utilityActions}><button type="button" onClick={copy}><Copy size={16} aria-hidden="true" /> Copy brief</button><button type="button" onClick={download}><Download size={16} aria-hidden="true" /> Download .txt</button></div>
-          <p role="status" className={styles.fineprint}>{copyStatus}</p>
-          <button className={styles.editButton} type="button" onClick={edit}><ArrowLeft size={16} aria-hidden="true" /> Back to edit</button>
-        </div> : <form className={styles.form} onSubmit={submit}>
+        <div className={styles.contactInfo}><h2 id="contact-title">Tell us what’s on your mind.</h2><p>Or write to <a href="mailto:hello@syrena.agency">hello@syrena.agency ↗</a></p></div>
+        <div className={styles.selectionSummary}><strong>Your project slip / {draft.services.length} services</strong><p>{draftServices(draft).map(item => item.title).join(' · ') || 'Open brief — help me choose.'}</p><Link to="/services#tin-counter">Edit services ↗</Link></div>
+        <form className={styles.form} onSubmit={submit}>
           <div className={styles.fieldGrid}>
-            <label data-reveal="copy">NAME<input ref={nameRef} name="name" value={data.name} onChange={update} autoComplete="name" required maxLength={100} /></label>
-            <label data-reveal="copy">EMAIL<input name="email" type="email" value={data.email} onChange={update} autoComplete="email" required maxLength={150} /></label>
+            <label>NAME<input name="name" value={draft.contact.name} onChange={update} autoComplete="name" required maxLength={100}/></label>
+            <label>EMAIL<input name="email" type="email" value={draft.contact.email} onChange={update} autoComplete="email" required maxLength={150}/></label>
           </div>
-          <label data-reveal="copy">PHONE NUMBER<input name="phone" type="tel" value={data.phone} onChange={update} autoComplete="tel" maxLength={40} /></label>
-          <label data-reveal="copy">MESSAGE<textarea name="message" value={data.message} onChange={update} required rows={8} maxLength={2000} /></label>
-          <button type="submit" className={styles.submit}>PREVIEW MESSAGE <ArrowUpRight size={20} aria-hidden="true" /></button>
-          <p className={styles.fineprint}>Preview your message, then send it through your email app.</p>
-        </form>}
+          <label>PHONE NUMBER <span className={styles.optional}>(optional)</span><input name="phone" type="tel" value={draft.contact.phone} onChange={update} autoComplete="tel" maxLength={40}/></label>
+          <label>MESSAGE<textarea name="message" value={draft.contact.message} onChange={update} required rows={8} maxLength={2000}/></label>
+          <button type="submit" className={styles.submit}>CREATE MY RECEIPT ↗</button>
+          <p className={styles.fineprint}>Review your receipt, then send it through your email app. Nothing is sent by this form.</p>
+        </form>
       </section>
-    </div>
-  </PageTransition>;
+      <aside className={styles.liveReceipt} aria-label="Live receipt preview" data-motion-owned><div className={styles.receiptLabel}>YOUR IDEA, TAKING SHAPE ↓</div><ProjectReceipt draft={draft}/></aside>
+      <details className={styles.mobileReceipt} data-motion-owned><summary>Preview your receipt ↓</summary><ProjectReceipt draft={draft}/></details>
+    </div>}
+  </div></PageTransition>;
 }

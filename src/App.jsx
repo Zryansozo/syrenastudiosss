@@ -8,12 +8,14 @@ import CustomCursor from './components/CustomCursor/CustomCursor';
 import { StudioMotionProvider } from './context/StudioMotionContext';
 import { useStudioMotion } from './context/studioMotion';
 import SiteOpening from './components/SiteOpening/SiteOpening';
+import { ProjectDraftProvider } from './context/ProjectDraftContext';
 
 const Home = lazy(() => import('./pages/Home/Home'));
 const About = lazy(() => import('./pages/About/About'));
 const Services = lazy(() => import('./pages/Services/Services'));
 const Work = lazy(() => import('./pages/Work/Work'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
+const ContactReceipt = lazy(() => import('./pages/Contact/ContactReceipt'));
 const FAQ = lazy(() => import('./pages/FAQ/FAQ'));
 
 function ScrollToTop() {
@@ -36,6 +38,7 @@ function AnimatedRoutes() {
           <Route path="/work" element={<Work />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/contact/receipt" element={<ContactReceipt />} />
         </Routes>
       </AnimatePresence>
     </Suspense>
@@ -51,6 +54,6 @@ function SiteFrame() {
 
 export default function App() {
   return (
-    <StudioMotionProvider><SmoothScrollProvider><Router><SiteFrame/></Router></SmoothScrollProvider></StudioMotionProvider>
+    <StudioMotionProvider><ProjectDraftProvider><SmoothScrollProvider><Router><SiteFrame/></Router></SmoothScrollProvider></ProjectDraftProvider></StudioMotionProvider>
   );
 }

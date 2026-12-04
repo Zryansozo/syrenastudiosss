@@ -79,6 +79,7 @@
 .orderItems li::before { content: '✓ '; }
 .writeBrief { color: var(--ink); border-bottom: 1px solid; margin-top: 6px; padding: 5px 0; font-size: .85rem; }
 .back { display: none; }
+.writeBrief{background:transparent;border-inline:0;border-top:0;cursor:pointer;text-align:left}
 .market :is(button,a):focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
 :global(html[data-studio-motion=off]) .merchant { animation: none; }
 :global(html[data-studio-motion=off]) :is(.tin img,.counterLink) { transition: none; }

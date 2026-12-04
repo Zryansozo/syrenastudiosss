@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "Missing receipt shows recovery links",
+    "Empty slip prints an open brief",
+    "Escape closes dialog",
+    "Close restores focus",
+    "All six tins selected",
+    "Stable draft reference",
+    "Print snapshot contains six services",
+    "Print hides app and dialog",
+    "Services appear on contact",
+    "Required fields prevent submission",
+    "Email validation",
+    "Live preview follows typing",
+    "Dedicated route",
+    "Email includes details and services",
+    "Copy matches email",
+    "Copy failure is actionable",
+    "Download has stable name",
+    "Receipt survives refresh",
+    "Removing service retains contact",
+    "Contact values survive edit trip",
+    "Legacy interest visible",
+    "No runtime errors"
+  ],
+  "errors": []
+}

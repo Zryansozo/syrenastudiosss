@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Brief interaction completes",
+    "Plan requires three stamps",
+    "Refinement slider updates",
+    "Delivery reveals checklist",
+    "Replay clears current completion",
+    "Keyboard dispatch works",
+    "Motion off keeps interactions",
+    "834 workshop fits",
+    "834 dialog fits",
+    "834 contact fits",
+    "834 receipt fits",
+    "390 workshop fits",
+    "390 dialog fits",
+    "390 contact fits",
+    "390 receipt fits",
+    "320 workshop fits",
+    "320 dialog fits",
+    "320 contact fits",
+    "320 receipt fits",
+    "No runtime errors"
+  ],
+  "errors": []
+}
