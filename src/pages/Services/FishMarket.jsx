@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useProjectDraft } from '../../context/projectDraft';
 import ReceiptPreview from '../../components/ProjectReceipt/ReceiptPreview';
 import ClawExpress from './ClawExpress';
-import { capabilities } from '../../components/Studio/StudioKit';
+import { capabilities } from '../../../shared/capabilities.js';
 import { marineServices } from '../../components/SeaObjectMorphCard/marineServices';
 import s from './FishMarket.module.css';
 

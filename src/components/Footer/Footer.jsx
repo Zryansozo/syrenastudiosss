@@ -53,7 +53,7 @@ export default function Footer() {
         <p className={styles.copyright}>© {new Date().getFullYear()} Syrena Studio. All rights reserved.</p>
         <details className={styles.notes}>
           <summary>Website information</summary>
-          <p>Syrena is a studio in development. Work shown as studio concepts is not commissioned client work. The contact brief builder works locally in your browser; it does not submit a form to a server. Email drafts only send through your email application when you choose to send them. This site loads fonts from Google Fonts. Project scope, fees, timing, and support arrangements are agreed separately.</p>
+          <p>Syrena is a studio in development. Work shown as studio concepts is not commissioned client work. Your contact brief stays in this tab until you choose to send it. Sending through the site saves a copy with the studio and queues a receipt for your email address. This site loads fonts from Google Fonts. Project scope, fees, timing, and support arrangements are agreed separately.</p>
         </details>
       </div>
     </div>

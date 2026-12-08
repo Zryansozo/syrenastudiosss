@@ -13,7 +13,7 @@ const faqs=[
  {id:'collaboration',group:'Working together',q:'Can you work with my existing team or brand?',a:'That’s something we’re happy to explore. Tell us what’s already in place, who’s involved, and where you need another creative perspective.'},
  {id:'process',group:'Working together',q:'Will I be involved in the creative process?',a:'That’s the plan. We want a shared brief, clear points for feedback, and a direction we understand together. The exact rhythm can be agreed before work begins.'},
  {id:'support',group:'Working together',q:'What happens after launch?',a:'We can discuss handover, documentation, and any ongoing support you may need as part of the scope. Support arrangements and availability should be agreed in advance.'},
- {id:'form',group:'Getting started',q:'Does the contact form send my message?',a:'No. It creates a brief locally in your browser. You can review it, open it in your email app, copy it, or download it. Nothing is sent until you choose to send the email yourself.'},
+ {id:'form',group:'Getting started',q:'Does the contact form send my message?',a:'You can review your receipt first. Choose “Send brief to studio” to save your brief with Syrena and request an email confirmation. You can also open an email draft, copy your brief, or download it.'},
 ];
 export default function FAQ(){
  const [search,setSearch]=useState(''); const [category,setCategory]=useState('All');

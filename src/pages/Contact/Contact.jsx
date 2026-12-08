@@ -27,7 +27,7 @@ export default function Contact() {
           <label>PHONE NUMBER <span className={styles.optional}>(optional)</span><input name="phone" type="tel" value={draft.contact.phone} onChange={update} autoComplete="tel" maxLength={40}/></label>
           <label>MESSAGE<textarea name="message" value={draft.contact.message} onChange={update} required rows={8} maxLength={2000}/></label>
           <button type="submit" className={styles.submit}>CREATE MY RECEIPT ↗</button>
-          <p className={styles.fineprint}>Review your receipt, then send it through your email app. Nothing is sent by this form.</p>
+          <p className={styles.fineprint}>You’ll review your receipt before sending it to the studio.</p>
         </form>
       </section>
       <aside className={styles.liveReceipt} aria-label="Live receipt preview" data-motion-owned><div className={styles.receiptLabel}>YOUR IDEA, TAKING SHAPE ↓</div><ProjectReceipt draft={draft}/></aside>

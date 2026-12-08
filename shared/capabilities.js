@@ -1,0 +1,8 @@
+export const capabilities = [
+  { id: 'identity', title: 'Brand identity', short: 'Find your own current.', text: 'A clear point of view, a distinctive visual language, and the tools to keep it all together.', tags: ['Positioning', 'Visual identity', 'Brand guidelines'], color: 'lilac', shape: 'shell' },
+  { id: 'web', title: 'Web & digital', short: 'Make a deeper impression.', text: 'Thoughtful websites that balance personality, clarity, and the practical things people need to do.', tags: ['Web design', 'Development', 'Interaction'], color: 'cobalt', shape: 'wave' },
+  { id: 'social', title: 'Social & community', short: 'Start a ripple.', text: 'A considered social presence, with creative direction and content that gives people something to connect with.', tags: ['Social strategy', 'Content planning', 'Community'], color: 'mint', shape: 'star' },
+  { id: 'content', title: 'Content & storytelling', short: 'Give your ideas a voice.', text: 'Useful, engaging words and visuals shaped around your brand, your audience, and what you want to say.', tags: ['Copywriting', 'Editorial', 'Art direction'], color: 'butter', shape: 'shell' },
+  { id: 'search', title: 'Search & discovery', short: 'Help the right people find you.', text: 'A practical approach to search, combining content planning with the technical foundations of your website.', tags: ['SEO planning', 'Content structure', 'Site reviews'], color: 'ice', shape: 'orbit' },
+  { id: 'paid', title: 'Paid campaigns', short: 'Put a little wind in your sails.', text: 'Campaign planning, creative ideas, and a testing approach built around a clearly agreed budget and objective.', tags: ['Campaign strategy', 'Ad creative', 'Testing plans'], color: 'coral', shape: 'wave' },
+];

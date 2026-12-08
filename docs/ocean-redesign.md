@@ -9,7 +9,7 @@ The ocean theme remains the core visual identity. The Home flip postcard and the
 - Studio: present-tense introduction, creative workbench, values, process; no abrupt dark section.
 - Services: preserved interactive ocean, accessible service details, project compass, proposed process.
 - Playground: filterable concept studies and native-dialog previews. No client or performance claims.
-- Contact: native form validation, local brief preview, email draft, copy, and text download. No submission backend or false sent confirmation.
+- Contact supports local preview, submission to the receipt server, a manual email draft, copy, and text download. See [the receipt server guide](receipt-server.md) for setup.
 - FAQ: searchable answers, category filters, native expandable answers, empty state.
 - Shared: responsive navigation with native mobile dialog, skip link, calmer footer and factual site notes.
 
