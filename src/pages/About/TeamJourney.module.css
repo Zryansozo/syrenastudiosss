@@ -17,3 +17,14 @@
 @media(max-width:759px){.progress>[data-status]{width:auto;flex:1;min-width:0;line-height:1.5}.progress>div{flex-shrink:0}}
 .motionNotice{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 30px;padding:18px 20px;border:1px solid #b9cde360;background:#102b46}.motionNotice p{margin:0;max-width:42ch;font-size:14px;line-height:1.5}.motionNotice button{min-height:48px;padding:12px 18px;background:var(--butter);color:var(--ink);border:0;font:600 12px var(--font-mono);cursor:pointer}.motionNotice button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 .journey[data-layout="trail"] .viewport{mask-image:linear-gradient(to bottom,transparent 35px,#000 90px,#000 calc(100% - 85px),transparent calc(100% - 45px))}
+
+.avatar {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.lineup > div:nth-child(n) { transform: none; }

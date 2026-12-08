@@ -79,7 +79,7 @@
   scroll-padding-inline: 9px;
   scrollbar-width: none;
   touch-action: pan-y pinch-zoom;
-  cursor: grab;
+  cursor: auto;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -110,8 +110,6 @@
 .track::-webkit-scrollbar { display: none; }
 .track:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; }
 .track[data-free='true'] { scroll-snap-type: none; }
-.track[data-dragging='true'] { cursor: grabbing; }
-.track[data-dragging='true'] a { cursor: grabbing; }
 
 .card {
   flex: 0 0 30%;
@@ -138,7 +136,7 @@
   text-decoration: none;
   transform: translateY(var(--card-lift, 3px)) rotate(calc(var(--rest-angle, var(--poster-angle)) + var(--slide-lean, 0deg)));
   transition: transform .28s ease, box-shadow .28s ease;
-  cursor: grab;
+  cursor: pointer;
 }
 
 .card:nth-child(1) .poster { --poster-paper: var(--coral); --poster-accent: var(--white); }
@@ -196,18 +194,8 @@
 .count { min-width: 130px; font: 700 .88rem/1.2 var(--font-mono); letter-spacing: .08em; }
 .count span { color: var(--ice); }
 .hint { display: flex; align-items: center; gap: 10px; color: var(--ice); font: 600 .62rem/1.3 var(--font-mono); letter-spacing: .1em; }
-.rail { flex: 1; min-width: 80px; height: 44px; margin: 0; padding: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: grab; touch-action: pan-y; }
-.rail:active { cursor: grabbing; }
-.rail::-webkit-slider-runnable-track { height: 3px; border-radius: 4px; background: linear-gradient(to right, var(--butter) var(--progress, 0%), color-mix(in srgb, var(--ice) 35%, transparent) var(--progress, 0%)); }
-.rail::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 64px; height: 17px; margin-top: -7px; border: 2px solid var(--surface-brand); border-radius: 20px; background: var(--butter); box-shadow: inset 0 0 0 2px var(--butter); }
-.rail::-moz-range-track { height: 3px; border-radius: 4px; background: color-mix(in srgb, var(--ice) 35%, transparent); }
-.rail::-moz-range-progress { height: 3px; background: var(--butter); }
-.rail::-moz-range-thumb { width: 60px; height: 13px; border: 2px solid var(--surface-brand); border-radius: 20px; background: var(--butter); }
-.section .rail:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; border-radius: 6px; }
-
 @media (prefers-reduced-motion: no-preference) {
   .card[data-active='true'] .poster, .poster:focus-visible { --rest-angle: 0deg; --card-lift: -6px; box-shadow: 6px 16px 25px rgba(2, 13, 29, .3); }
-  .track[data-dragging='true'] .poster { transition-duration: 90ms; }
   .poster:hover .artwork img { transform: scale(1.045) rotate(-1deg); }
 }
 
@@ -244,8 +232,6 @@
   .count { min-width: 0; font-size: .72rem; }
   .hint { display: none; }
   .cueSecondary { display: none; }
-  .rail::-webkit-slider-thumb { width: 44px; }
-  .rail::-moz-range-thumb { width: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -253,3 +239,8 @@
   .poster, .artwork img, .cardLink svg { transition: none; }
   .poster { transform: none; }
 }
+
+/* The heading scrolls away before the posters take over the viewport. */
+.runway { position: relative; }
+.runway::after { content: ""; display: block; height: 330svh; }
+.pinned { position: sticky; top: var(--carousel-inset, 80px); }

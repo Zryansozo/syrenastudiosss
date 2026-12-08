@@ -47,8 +47,8 @@ export default function Home() {
     </div>
   </section>
   <section className="studio-wrap studio-section"><div className="studio-split-heading"><div><Eyebrow>WHAT WE’RE HERE TO CREATE</Eyebrow><h2><span className="studio-reveal-line" data-reveal="heading">A little depth.</span><span className="studio-reveal-line" data-reveal="heading"><em>A lot of possibility.</em></span></h2></div><p>Start with one idea or connect a few. We’ll help shape a direction that makes sense for your next chapter.</p></div><CapabilityCards/></section>
-  <ServiceCarousel/>
   <ProjectSwitch/>
+  <ServiceCarousel/>
   <CalendarBlog/>
   <StudioCTA showDivider={false} variant="invitation"/>
   </div>

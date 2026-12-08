@@ -1,10 +1,14 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Burst, Mermaid, PaperPerson } from './JourneyArtwork';
+import { Burst, Mermaid } from './JourneyArtwork';
 import { regions, edges, stops, people, connections, letterAnchors } from './journeyData';
 import useTeamJourney from './useTeamJourney';
 import { useStudioMotion } from '../../context/studioMotion';
 import styles from './TeamJourney.module.css';
+
+function TeamAvatar({ person }) {
+  return <img className={styles.avatar} src={`/images/team-bitmojis/${person.id}.webp`} width="620" height="912" alt="" />;
+}
 
 function TrailMap() {
   return <svg className={styles.map} width="1900" height="5900" viewBox="0 0 1900 5900" aria-hidden="true">
@@ -26,8 +30,7 @@ function Landmark({ stop, person, index }) {
     <div className={styles.landmarkContent} data-stop-content>
       {stop.kind === 'person' ? <>
         <span className={styles.kicker}>MEET / 0{people.indexOf(person) + 1}</span><h2 id={`${stop.id}-title`}>{person.name}</h2>
-        <div className={styles.portrait}><Burst className={styles.burst}/><PaperPerson person={person} index={people.indexOf(person)}/></div>
-        <span className={styles.footnote}>PORTRAIT TO FOLLOW / THREE-POSE STUDY</span>
+        <div className={styles.portrait}><Burst className={styles.burst}/><TeamAvatar person={person}/></div>
       </> : stop.kind === 'name' ? <>
         <span className={styles.kicker}>NEXT ON THE THREAD</span><h2 id={`${stop.id}-title`}>{person.name}</h2><span className={styles.nameArrow} aria-hidden="true">↙</span>
       </> : <>
@@ -50,8 +53,8 @@ export default function TeamJourney() {
       <header className={styles.intro} data-intro>
         {!enabled && <div className={styles.motionNotice}><p>{reduced ? 'Your device prefers reduced motion. You’re viewing the still version.' : 'Site motion is paused. You’re viewing the still version.'}</p><button type="button" onClick={() => setMotionEnabled(true)}>Enable the scroll journey ↗</button></div>}
         <span className={styles.kicker}>FIVE PEOPLE. ONE CONTINUOUS THREAD.</span><h1 id="team-title">Meet the humans<em>behind it.</em></h1>
-        <div className={styles.lineup} aria-hidden="true">{people.map((person, i) => <div key={person.id}><PaperPerson person={person} index={i}/><span>{person.name}</span></div>)}</div>
-        <div className={styles.introFoot}><p>Follow a little curiosity.<br/>See where it takes you.</p><a href="#shweta-person" data-jump="shweta-person">Follow Shweta’s trail ↓</a><span>PROTOTYPE / FACES & STORIES TO FOLLOW</span></div>
+        <div className={styles.lineup} aria-hidden="true">{people.map(person => <div key={person.id}><TeamAvatar person={person}/><span>{person.name}</span></div>)}</div>
+        <div className={styles.introFoot}><p>Follow a little curiosity.<br/>See where it takes you.</p><a href="#shweta-person" data-jump="shweta-person">Follow Shweta’s trail ↓</a><span>STORIES TO FOLLOW</span></div>
       </header>
       <div className={styles.viewport} data-viewport>
         <div className={styles.world} data-world><TrailMap/><div className={styles.landmarks}>{stops.map((stop, i) => <Landmark key={stop.id} stop={stop} person={people.find(person => person.id === regions.find(region => region.id === stop.region).person)} index={i}/>)}</div><Mermaid/></div>

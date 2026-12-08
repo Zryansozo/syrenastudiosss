@@ -58,7 +58,6 @@ export default function useTeamJourney(rootRef) {
       root.dataset.layout = animated ? 'trail' : 'static';
       root.dataset.motion = animated ? 'active' : 'static';
       delete root.dataset.journeyTime;
-      root.querySelectorAll('[data-paper-person]').forEach(el => { el.dataset.pose = '0'; });
       context = gsap.context(() => {
         if (!animated) return;
         const w = stage.clientWidth, h = stage.clientHeight;
@@ -91,7 +90,6 @@ export default function useTeamJourney(rootRef) {
         const camera = pose => { world.style.transform = `translate3d(${centre.x - pose.x * pose.scale}px,${centre.y - pose.y * pose.scale}px,0) scale(${pose.scale})`; };
         camera(first);
         let activeCache = '';
-        const poseArrivals = new Map();
         const update = () => {
           const time = master.time();
           root.dataset.journeyTime = time.toFixed(3);
@@ -128,10 +126,6 @@ export default function useTeamJourney(rootRef) {
               else link.removeAttribute('aria-current');
             });
           }
-          poseArrivals.forEach(({figure,arrival})=>{
-            const frame = String(Math.min(2,Math.floor(clamp((time-arrival+.3)/.45)*3)));
-            if(figure.dataset.pose!==frame)figure.dataset.pose=frame;
-          });
         };
         master = gsap.timeline({ defaults: { ease: 'power1.inOut' }, onUpdate: update, scrollTrigger: { id: 'about-continuous-trail', trigger: stage, pin: stage, start: `top top+=${window.innerWidth <= 850 ? 72 : 88}`, end: () => `+=${window.innerHeight * total}`, scrub: .28, anticipatePin: 1, invalidateOnRefresh: true } });
         trigger = master.scrollTrigger;
@@ -172,7 +166,6 @@ export default function useTeamJourney(rootRef) {
           } else targetFrame = frames.get(item.stop) || { ...previousPoint,scale:transitScale };
           if (stop) {
             const element = frames.get(stop.id).element;
-            if(stop.kind==='person')poseArrivals.set(stop.id,{figure:element.querySelector('[data-paper-person]'),arrival:at});
             master.to(element,{opacity:1,duration:.18},Math.max(.6,at-.18));
             if (previousStop && previousStop !== stop.id) master.to(frames.get(previousStop).element,{opacity:.2,duration:.2},Math.max(.6,at-.35));
             const holdEnd = at + stop.hold;
