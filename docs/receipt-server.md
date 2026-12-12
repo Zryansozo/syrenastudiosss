@@ -10,12 +10,12 @@ Use Node.js 20.19.5 or newer with MongoDB Server's `mongod` on PATH. In PowerShe
 npm ci
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 npm run build
-npm run db:syrena
+npm start
 ```
 
-Keep that terminal open and run `npm start` in a second terminal. Open [the contact page](http://127.0.0.1:4000/contact). For frontend development, run `npm run dev` in a third terminal. Vite proxies `/api` to port 4000.
+When `MONGODB_URI` targets `127.0.0.1:27018` (or `localhost:27018`) and nothing is already listening there, `npm start` automatically launches the dedicated Syrena `mongod` instance and stops it again on `Ctrl+C`. Open [the contact page](http://127.0.0.1:4000/contact). For frontend development, run `npm run dev` in a second terminal; Vite proxies `/api` to port 4000.
 
-The Syrena MongoDB process listens on `127.0.0.1:27018` and stores data in `.syrena-studio/mongodb-27018` under your user profile. Create a separate Compass connection named **Syrena Studio** using `mongodb://127.0.0.1:27018/syrena`, then open **syrena → receipts**. This instance starts empty on first use. Any receipts submitted to the older instance stay there unless you transfer them. Stop the API and then the dedicated database with Ctrl+C in their respective terminals.
+You can still run `npm run db:syrena` in a separate terminal if you want the database to stay running across `npm start` restarts or for `npm run receipts` / `npm run test:receipts` (set `SYRENA_MANAGED_DB=0` to disable automatic startup). The Syrena MongoDB process listens on `127.0.0.1:27018` and stores data in `.syrena-studio/mongodb-27018` under your user profile. Create a separate Compass connection named **Syrena Studio** using `mongodb://127.0.0.1:27018/syrena`, then open **syrena → receipts**. This instance starts empty on first use. Any receipts submitted to the older instance stay there unless you transfer them.
 
 ## Enable email
 
